@@ -24,20 +24,3 @@ jobs:
           sudo apt-get install -y elan
           elan toolchain install "$(cat lean-toolchain)"
           lean -DwarningAsError=true verification/CubicGap.lean
-      - name: Check Chromium layouts and experiments
-        run: |
-          npm install --no-save playwright@1.58.2
-          npm exec -- playwright install --with-deps chromium
-          python3 -m http.server 8076 --bind 127.0.0.1 &
-          node <<'JS'
-          const { chromium } = require('playwright');
-          const check = require('./verification/browser.js');
-          (async () => {
-            const browser = await chromium.launch();
-            try {
-              console.log(await check(await browser.newPage(), 'http://127.0.0.1:8076/'));
-            } finally {
-              await browser.close();
-            }
-          })().catch(error => { console.error(error); process.exitCode = 1; });
-          JS

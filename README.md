@@ -51,10 +51,8 @@ Heights are multiplied by four, so all boundary tests use exact integers.
 The dashboard suppresses summaries if the edition hash changes. Run hashes
 identify records; they do not prove that the private checks passed.
 
-`.github/workflows/verify.yml` runs the site build, public checks and
-Playwright on pushes and pull requests. Its Chromium step shows how to run
-`verification/browser.js` locally against the built site. It checks navigation,
-responsive layouts, the score cutoff and replayed slope-sweep instances.
+`.github/workflows/verify.yml` checks the site build, Python experiments and
+Lean proof on pushes and pull requests.
 
 ## Note format
 

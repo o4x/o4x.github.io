@@ -15,7 +15,6 @@
 !/verification/
 !/verification/*.py
 !/verification/*.lean
-!/verification/browser.js
 !/lean-toolchain
 !/.github/
 !/.github/workflows/
