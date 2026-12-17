@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reza Dalman — Algorithms &amp; lower bounds</title>
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <script defer src="katex/katex.min.js"></script>
+  <script defer src="notebook.js"></script>
+  <style>
+    @font-face { font-family:CM; src:url(cm/cmunrm.woff) format("woff"); font-display:swap; }
+    @font-face { font-family:CM; font-style:italic; src:url(cm/cmunti.woff) format("woff"); font-display:swap; }
+    :root { --ink:#191c25; --blue:#2449b6; --muted:#595e6a; --rule:#d3d5da; --paper:#fcfbf7; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1.2rem/1.5 CM,Georgia,serif; }
+    main { max-width:51rem; margin:auto; padding:0 6vw 3rem; }
+    nav, .label, figcaption, summary { font: .82rem/1.5 ui-monospace, "Courier New", monospace; }
+    nav, figcaption { display:flex; align-items:center; justify-content:space-between; gap:.75rem; }
+    nav { padding:1.6rem 0; border-bottom:1px solid var(--ink); }
+    .label, a, summary { color:var(--blue); }
+    nav a, summary { text-decoration:none; }
+    a { text-underline-offset:.2em; }
+    :focus-visible { outline:2px solid var(--blue); outline-offset:4px; }
+    header { padding:clamp(1.7rem,4vw,2.6rem) 0; }
+    h1, h2 { line-height:1.05; letter-spacing:-.045em; margin:0; }
+    h1 { font:400 1.375rem/1.2 CM,Georgia,serif; letter-spacing:-.025em; }
+    nav div { display:flex; gap:1.25rem; }
+    .katex { font-size:1em; }
+    h2::before { content:"§" attr(data-section); color:var(--blue); margin-right:.65rem; font-size:.8em; }
+    h2 { font-size:clamp(1.9rem,4vw,2.4rem); font-weight:normal; margin-top:.75rem; }
+    p { margin:1rem 0 0; }
+    header p { display:grid; grid-template-columns:9rem 1fr; gap:.9rem; margin:0; }
+    header p + p { margin-top:.6rem; }
+    header em { color:var(--blue); }
+    #results { border-top:1px solid var(--ink); padding:1.8rem 0; counter-reset:result; }
+    h2[data-section] { font-size:1.75rem; margin:0; letter-spacing:-.025em; }
+    #results section + section { border-top:1px solid var(--ink); margin-top:1rem; padding-top:1.8rem; }
+    #results section > p { font-size:1rem; color:var(--muted); margin:.6rem 0 1.2rem; }
+    #results details { border-top:1px solid var(--rule); margin:0; padding:.85rem 0; }
+    #results summary { display:flex; align-items:baseline; gap:1rem; width:auto; color:var(--ink); font:1.16rem/1.4 CM,Georgia,serif; }
+    #results details { counter-increment:result; }
+    #results summary::before { content:counter(result, decimal-leading-zero); font:.8rem monospace; color:var(--muted); }
+    #results summary::-webkit-details-marker { display:none; }
+    #results summary::after { content:"+"; color:var(--blue); }
+    #results details[open] summary::after { content:"−"; }
+    #results summary > span { margin-left:auto; white-space:nowrap; color:var(--blue); }
+    #results details p { margin:.6rem 0 0; max-width:42rem; font-size:1.05rem; }
+    #results details a { display:inline-block; margin-top:.7rem; font-size:1rem; }
+    article { border-block:1px solid var(--rule); padding:2.25rem 0; }
+    .example { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:center; }
+    .label { letter-spacing:.09em; text-transform:uppercase; }
+    figure { margin:0; }
+    figure svg { width:100%; display:block; color:var(--blue); background:radial-gradient(#d5d9e2 .8px,transparent 1px) center / 16px 16px; }
+    figure text { paint-order:stroke; stroke:var(--paper); stroke-width:4; }
+    figure g { cursor:grab; touch-action:none; user-select:none; }
+    figure g:active { cursor:grabbing; }
+    figure g:focus-visible { outline:1px dashed currentColor; }
+    figure circle { stroke:transparent; stroke-width:16; }
+    figure svg { font:14px CM,serif; }
+    button { font:inherit; border:0; padding:0; background:none; color:var(--blue); cursor:pointer; }
+    @media (hover:hover) {
+      a:hover, button:hover, article summary:hover { color:var(--ink); }
+      #results summary:hover { color:var(--blue); }
+      #results summary, a, button, article summary { transition:color .14s ease; }
+      figure g:hover circle { stroke:currentColor; stroke-opacity:.1; }
+    }
+    #questions { padding:2rem 0; border-bottom:1px solid var(--rule); }
+    #questions ol { padding-left:1.5rem; margin-bottom:0; }
+    #questions li { margin-top:.75rem; padding-left:.4rem; }
+    #questions li::marker { color:var(--blue); }
+    figcaption { margin-top:.85rem; }
+    input { min-width:0; width:100%; accent-color:var(--blue); cursor:pointer; }
+    output { font-weight:bold; color:var(--blue); white-space:nowrap; }
+    details { margin-top:1.5rem; }
+    summary { cursor:pointer; width:fit-content; font-size:.9rem; }
+    article details p::after { content:" □"; }
+    footer { margin-top:1.5rem; color:var(--muted); font-size:1rem; }
+    @media (max-width:680px) {
+      header p { display:block; }
+      header p + p { margin-top:.85rem; }
+      header em { margin-right:.2rem; }
+      #results summary { display:grid; grid-template-columns:auto 1fr auto; gap:.25rem .7rem; }
+      #results summary > span { margin:0; grid-area:2/2; font-size:1rem; }
+      #results summary::after { grid-area:1/3; }
+      .example { grid-template-columns:1fr; gap:1.5rem; }
+      figure { width:min(100%,21rem); justify-self:center; }
+      nav { font-size:.75rem; flex-wrap:wrap; }
+      nav div { gap:.8rem; flex-wrap:wrap; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav>
+      <h1>Reza Dalman</h1>
+      <div><a href="#results">Research</a><a href="explore.html">3SUM lab</a><a href="journal.html">Journal</a><a href="#questions">Questions</a></div>
+    </nav>
+    <header>
+      <p><em>As a student,</em> <span>I have more questions than credits.</span></p>
+      <p><em>As an engineer,</em> <span>I believe every abstraction eventually sends an invoice.</span></p>
+      <p><em>As a scientist,</em> <span>I try to prove that nobody can do better.</span></p>
+      <p><em>As an Iranian,</em> <span>I prefer my proofs constructive, my algorithms efficient, and my government temporary.</span></p>
+    </header>
+    <div id="results">
+      <section aria-labelledby="my-work">
+        <h2 id="my-work" data-section="1">My research</h2>
+        <p>In my graduate work, I studied how to encode 3SUM as a problem in <a href="#notes">signed convex enclosure</a>. <a href="explore.html">Try the reduction →</a></p>
+        <details>
+          <summary>From 3SUM to a convex polygon <span data-tex="\mathrm{OPT}\in\{2,3\}">OPT ∈ {2,3}</span></summary>
+          <p>For each of at least three distinct integers <i>x</i>, place a reward of +1 at (x, x³) and a penalty of −1 a quarter unit above and below it. Three rewards are collinear exactly when their labels sum to zero.</p>
+          <p>Fix the leftmost and rightmost rewards inside a convex polygon. Every reward between them that the polygon collects forces a distinct penalty, except possibly the one that completes a zero sum. The optimum is 3 if a zero-sum triple exists and 2 otherwise.</p>
+          <a href="notes/3sum.html">Read the reduction and proof →</a>
+        </details>
+        <details>
+          <summary>What the gap says about approximation <span data-tex="\rho > 2/3">Ratio &gt; 2/3</span></summary>
+          <p>On an instance with optimum 3, a feasible solution guaranteeing strictly more than two thirds of the optimum must score more than 2. That is impossible on a no-instance. So such an approximation would also decide 3SUM. This reduction alone gives no quadratic time lower bound.</p>
+          <a href="notes/approximation.html">Read the approximation argument →</a>
+        </details>
+      </section>
+      <section aria-labelledby="ai-work">
+      <h2 id="ai-work" data-section="2">AI-assisted research</h2>
+      <p>These drafts explore the same problem with AI assistance in developing and checking proofs. They await independent review.</p>
+      <details>
+        <summary>A tight bound for max-plus circuits <span data-tex="\Theta(n^3)\ \text{max gates}">Θ(n³) max gates</span></summary>
+        <p>Even for a single optimum, the number of binary maximum gates needed in the worst case grows as n³. The circuit may add freely and start from arbitrary real affine functions of the weights. The key is a family of candidate polygons in which every pair of incidence vectors forms an edge of the same exposed face.</p>
+        <a href="notes/circuits.html">Read the construction and proof →</a>
+      </details>
+      <details>
+        <summary>Matching the max-plus matrix product exponent <span data-tex="n^{p+o(1)}\ \text{time}">n<sup>p + o(1)</sup> time</span></summary>
+        <p>If max-plus matrix multiplication takes this time for 2 &lt; <i>p</i> &lt; 3, the same exponent suffices to find an optimal polygon. The algorithm groups compatible chains by slope. It can use operations outside the circuit model above.</p>
+        <a href="notes/algorithm.html">Read the algorithm and analysis →</a>
+      </details>
+      <details>
+        <summary>How many questions about the weights? <span data-tex="O(n\log^4 n)\ \text{expected queries}">O(n log⁴ n) expected queries</span></summary>
+        <p>After O(n² log n) geometric comparisons, the algorithm can recover an optimal hull by asking for the signs of linear combinations of the weights. This counts queries, not the time spent deciding what to ask.</p>
+        <a href="notes/weights.html">Read the weight-query proof →</a>
+      </details>
+      <details>
+        <summary>Extending the lower bound to four-point tests <span data-tex="\Omega(n^2)\ \text{queries}">Ω(n²) queries</span></summary>
+        <p>Even distinguishing an optimum of 2 from one of 3 can require quadratically many geometric tests. Here the weights are known, but coordinates are accessible only through polynomial sign tests on up to four points or affine sign tests on all points.</p>
+        <a href="notes/geometry.html">Read the geometric lower bound →</a>
+      </details>
+      </section>
+    </div>
+    <article id="notes">
+      <div class="example">
+        <div>
+          <h2 data-section="3">Signed convex enclosure</h2>
+          <p>Choose a convex polygon that maximizes the sum of the weights inside it or on its boundary.</p>
+          <p>Drag any point or use the arrow keys. Try moving the red point across an edge with the penalty set to 6. What happens exactly on the edge?</p>
+        </div>
+        <figure>
+        <svg viewBox="0 0 300 210" role="group" aria-label="Move the four points. Blue shading shows an optimal hull.">
+          <polygon id="outline" fill="none" stroke="#969eb4" stroke-dasharray="3 4"/>
+          <polygon id="region" fill="#2449b615" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <figcaption>
+          <label for="penalty">Penalty</label>
+          <input id="penalty" type="range" min="1" max="9" value="3">
+          <output for="penalty">OPT = 13</output>
+          <button type="button" id="reset">Reset</button>
+        </figcaption>
+        </figure>
+      </div>
+      <details>
+        <summary>Why does the optimum change?</summary>
+        <p>In the starting position, keeping all three corners forces us to pay the penalty <i>p</i>. Dropping the lightest corner leaves a segment worth 12. So <span data-tex="\mathrm{OPT}=\max(16-p,12)">OPT = max(16 − p, 12)</span>.</p>
+        <p>On an edge the penalty still counts. If it lies on the segment joining 5 and 7, even that pair forces the penalty. Once the red point leaves the hull, we can collect all 16. A segment stands for a polygon narrow enough to exclude every point off it.</p>
+      </details>
+    </article>
+    <section id="questions">
+      <h2 data-section="4">Things I don’t know</h2>
+      <ol>
+        <li>Can the geometry of convex enclosure give us a truly subcubic algorithm without relying on faster max-plus matrix multiplication?</li>
+        <li>What happens to the circuit lower bound if we allow subtraction of two computed maxima?</li>
+        <li>How much time does it take to decide which questions to ask in a near-linear weight-query algorithm?</li>
+      </ol>
+    </section>
+    <footer>Related reading: <a href="https://arxiv.org/abs/2207.12915">Maximum Weight Convex Polytope</a>, Abam, Lavasani &amp; Pankratov. ∎</footer>
+  </main>
+</body>
+</html>

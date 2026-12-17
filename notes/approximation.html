@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What the gap says about approximation · Note 02</title>
+  <link rel="stylesheet" href="../katex/katex.min.css">
+  <link rel="stylesheet" href="../notes.css">
+  <script defer src="../katex/katex.min.js"></script>
+  <script defer src="../notes.js"></script>
+</head>
+<body>
+<main>
+  <nav><a href="../index.html#results">← Research</a><span>Note 02 · Graduate research</span></nav>
+  <h1>What the gap says about approximation</h1>
+  <p>A score of 2 is optimal on one kind of input and exactly two thirds of optimal on the other. Any strictly better guarantee separates the two.</p>
+
+  <h2>Problem</h2>
+  <p>In signed convex enclosure, a convex polygon scores the sum of the weights of all sites inside or on its boundary. Write <span data-tex="\mathrm{OPT}">OPT</span> for the maximum score. A ratio <span data-tex="\rho">ρ</span> means that the algorithm returns a feasible polygon whose score <i>s</i> satisfies <span data-tex="s\ge\rho\,\mathrm{OPT}">s ≥ ρ OPT</span> whenever the optimum is positive.</p>
+
+  <h2>Theorem</h2>
+  <p>For any fixed <span data-tex="2/3&lt;\rho\le1">2/3 &lt; ρ ≤ 1</span>, such an algorithm on sites of weight ±1 decides whether a set of <span data-tex="n\ge3">n ≥ 3</span> distinct integers contains three distinct members summing to zero. One call on <span data-tex="3n">3n</span> sites suffices.</p>
+
+  <h2>Proof</h2>
+  <p>For each input <i>x</i>, give <span data-tex="(x,x^3)">(x, x³)</span> weight +1 and each of <span data-tex="(x,x^3\pm\tfrac14)">(x, x³ ± ¼)</span> weight −1. By the <a href="3sum.html">gap theorem [1]</a>, the optimum is 3 with a zero-sum triple and 2 without one. Run the algorithm and accept exactly when its score exceeds 2.</p>
+  <p><strong>With a triple,</strong> the guarantee gives <span data-tex="s\ge3\rho&gt;2">s ≥ 3ρ &gt; 2</span>. Since the score is integral and at most 3, it must be 3.</p>
+  <p><strong>Without a triple,</strong> feasibility gives <span data-tex="s\le\mathrm{OPT}=2">s ≤ OPT = 2</span>. Thus the test decides 3SUM in both cases.</p>
+
+  <h2>Why the inequality is strict</h2>
+  <p>At <span data-tex="\rho=2/3">ρ = 2/3</span>, a score of 2 satisfies the guarantee in both cases. It is always attainable: take the thin parallelogram from [1] between the two smallest labels. No other input lies between them. So the score alone need not reveal the answer. This does not give a two-thirds approximation for arbitrary sites.</p>
+
+  <h2>Running time and limits</h2>
+  <p>If the solver reports its achieved score and takes time <span data-tex="T(N)">T(N)</span> on <i>N</i> sites, the decision procedure takes <span data-tex="T(3n)+O(n)">T(3n) + O(n)</span> arithmetic time. If it returns only a polygon with <i>h</i> vertices in cyclic order, allow another <span data-tex="O(h+n\log(h+1))">O(h + n log(h + 1))</span> operations: remove redundant collinear vertices, then binary-search the fan of triangles from one vertex for each site, including boundary points.</p>
+  <p>The reduction gives no quadratic time lower bound. It transfers an enclosure algorithm to 3SUM; a faster 3SUM algorithm [2] does not by itself solve enclosure on arbitrary sites.</p>
+
+  <h2>References</h2>
+  <p>[1] <a href="3sum.html">From 3SUM to a convex polygon</a>, Note 01. <a href="../explore.html">Explore the construction</a>.</p>
+  <p>[2] J. Alman and V. Vassilevska Williams, <a href="https://arxiv.org/abs/2610.06783">Truly Subquadratic 3SUM and Truly Subcubic APSP via Triangles in Sparse Lopsided Graphs</a> (2026).</p>
+  <footer><p>AI drafted this account from graduate research notes and checked the threshold against the possible nonnegative integer scores for both optima. This internal check does not establish independent review or novelty.</p></footer>
+</main>
+</body>
+</html>
