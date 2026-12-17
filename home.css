@@ -38,18 +38,38 @@ section > p + .row { margin-top:1.5rem; }
 .links a::before { content:"→ "; color:var(--muted); }
 
 figure { margin:1.5rem 0 0; }
-figure svg { max-width:30rem; margin:auto; color:var(--blue); font:600 13px var(--mono); border:1px solid var(--rule); border-radius:4px; }
-figure g { cursor:grab; touch-action:none; user-select:none; }
-figure g:active { cursor:grabbing; }
-figure g:focus-visible { outline:1px dashed currentColor; }
-figure .hit { fill:transparent; stroke:transparent; stroke-width:16; }
-.controls { display:flex; align-items:center; gap:.9rem; max-width:30rem; margin:.9rem auto 0; font:var(--small)/1.5 var(--mono); color:var(--muted); }
+figure > svg { max-width:36rem; margin:auto; color:var(--blue); font:600 13px var(--mono); border:1px solid var(--rule); border-radius:4px; cursor:crosshair; touch-action:none; }
+#points g { cursor:grab; user-select:none; }
+#points g:active { cursor:grabbing; }
+#points g:focus { outline:none; }
+#points .hit { fill:transparent; }
+#points .mark { stroke:var(--paper); stroke-width:1.5; transition:fill .15s, stroke .15s; }
+#points .reward { color:var(--blue); fill:var(--blue); }
+#points .penalty { color:var(--red); fill:var(--red); }
+#points .neutral { color:var(--guide); fill:var(--guide); }
+#points .reward.out .mark { fill:var(--paper); stroke:var(--blue); stroke-width:2; }
+#points .penalty.out .mark, #points .penalty.out text { opacity:.55; }
+#points .caught { fill:none; stroke:var(--red); stroke-width:1.5; stroke-dasharray:2 3; }
+#points .ring { fill:none; stroke:currentColor; stroke-opacity:.5; stroke-width:1; stroke-dasharray:4 3; }
+#points g:focus-visible .ring { stroke-opacity:1; stroke-width:1.5; }
+#halo, #region, #naive { transition:opacity .2s; pointer-events:none; }
+.controls { display:flex; align-items:center; gap:.9rem; max-width:36rem; margin:.9rem auto 0; font:var(--small)/1.5 var(--mono); color:var(--muted); }
 input { flex:1; min-width:0; accent-color:var(--blue); cursor:pointer; }
-output { font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; }
+input:disabled { cursor:default; opacity:.4; }
+output { min-width:2ch; font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; }
 .controls button { font:inherit; border:0; padding:0; background:none; color:var(--blue); cursor:pointer; }
+.controls button:disabled { color:var(--muted); opacity:.5; cursor:default; }
 .controls button::before { content:"["; color:var(--muted); }
 .controls button::after { content:"]"; color:var(--muted); }
-figcaption { max-width:30rem; margin:1rem auto 0; font-size:.95rem; line-height:1.55; }
+.presets { margin-top:.6rem; }
+.ledger { max-width:36rem; margin:1rem auto 0; padding:.6rem 0; border-block:1px solid var(--rule); font:var(--small)/1.5 var(--mono); }
+.ledger div { display:grid; grid-template-columns:8.5rem 1fr; gap:1rem; }
+.ledger dt { display:flex; align-items:center; gap:.5rem; color:var(--muted); }
+.ledger dt svg { width:1.5rem; height:.625rem; flex:none; background:none; }
+.ledger dd { margin:0; color:var(--ink); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.ledger div:first-child dd { color:var(--blue); font-weight:600; }
+figcaption { max-width:36rem; margin:1rem auto 0; font-size:.95rem; line-height:1.55; }
+figcaption kbd { padding:0 .25em; border:1px solid var(--rule); border-radius:3px; }
 
 details { margin-top:1.5rem; }
 #enclosure summary { font:var(--small)/1.5 var(--mono); color:var(--blue); }
@@ -76,5 +96,5 @@ details p { font-size:1rem; }
   .row summary:hover .name { color:var(--blue); }
   .row summary:hover::after { color:var(--blue); }
   .links a:hover { text-decoration:underline; }
-  figure g:hover .hit { stroke:currentColor; stroke-opacity:.12; }
+  #points g:hover .hit { fill:currentColor; fill-opacity:.08; }
 }

@@ -82,22 +82,41 @@
       <h2 id="enclosure-title" data-n="3">Signed convex enclosure</h2>
       <p><span class="kind">Definition 3.1.</span> Choose a convex polygon that maximizes the sum of the weights inside it or on its boundary.</p>
       <figure>
-        <svg viewBox="0 0 300 210" role="group" aria-label="Move the four points. Blue shading shows an optimal hull.">
-          <polygon id="outline" fill="none" stroke="var(--guide)" stroke-dasharray="3 4"/>
-          <polygon id="region" fill="var(--shade)" stroke="currentColor" stroke-width="2"/>
+        <svg viewBox="0 0 520 320" role="group" aria-label="Weighted points. Blue hatching shows an optimal hull; the dashed outline is the hull of all rewards.">
+          <defs>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <path d="M0 0V6" stroke="var(--blue)" stroke-opacity=".3" stroke-width="1.4"/>
+            </pattern>
+          </defs>
+          <rect id="canvas" width="520" height="320" fill="transparent"/>
+          <path id="naive" fill="none" stroke="var(--guide)" stroke-dasharray="3 4" stroke-linejoin="round"/>
+          <path id="halo" fill="var(--blue)" stroke="var(--blue)" stroke-width="26" stroke-linejoin="round" stroke-linecap="round" opacity=".08"/>
+          <path id="region" fill="url(#hatch)" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+          <g id="points"></g>
         </svg>
         <div class="controls">
-          <label for="penalty">penalty</label>
-          <input id="penalty" type="range" min="1" max="9" value="3">
-          <output for="penalty">OPT = 13</output>
-          <button type="button" id="reset">reset</button>
+          <label for="weight">weight</label>
+          <input id="weight" type="range" min="-9" max="9" value="0" disabled>
+          <output for="weight" id="weight-value">—</output>
+          <button type="button" id="remove" disabled>remove</button>
         </div>
-        <figcaption><span class="kind">Figure 1.</span> Drag any point or use the arrow keys. Try moving the red penalty bar across an edge with the penalty set to 6. What happens exactly on the edge?</figcaption>
+        <dl class="ledger" aria-live="polite">
+          <div><dt><svg viewBox="0 0 24 10" aria-hidden="true"><rect x="1" y="1" width="22" height="8" fill="url(#hatch)" stroke="var(--blue)" stroke-width="1.5"/></svg>optimum</dt><dd id="opt"></dd></div>
+          <div><dt><svg viewBox="0 0 24 10" aria-hidden="true"><rect x="1" y="1" width="22" height="8" fill="none" stroke="var(--guide)" stroke-dasharray="3 3" stroke-width="1.5"/></svg>all rewards</dt><dd id="naive-score"></dd></div>
+          <div><dt>search</dt><dd id="search"></dd></div>
+        </dl>
+        <div class="controls presets">
+          <span>instance</span>
+          <button type="button" data-preset="start">reset</button>
+          <button type="button" data-preset="trap">trap</button>
+          <button type="button" data-preset="random">random</button>
+        </div>
+        <figcaption><span class="kind">Figure 1.</span> Drag a point or use the arrow keys; <kbd>+</kbd> and <kbd>−</kbd> change its weight and <kbd>Delete</kbd> removes it. Click empty space to add a reward, shift-click for a penalty. In the trap, drag the penalty onto an edge. What happens exactly on the edge?</figcaption>
       </figure>
       <details>
-        <summary>Why does the optimum change?</summary>
-        <p>In the starting position, keeping all three corners forces us to pay the penalty <i>p</i>. Dropping the lightest corner leaves a segment worth 12. So <span data-tex="\mathrm{OPT}=\max(16-p,12)">OPT = max(16 − p, 12)</span>.</p>
-        <p>On an edge the penalty still counts. If it lies on the segment joining 5 and 7, even that pair forces the penalty. Once the penalty leaves the hull, we can collect all 16. A segment stands for a polygon narrow enough to exclude every point off it.</p>
+        <summary>Why is it enough to search subsets of rewards?</summary>
+        <p>Replace any convex polygon by the convex hull of the rewards it contains. That hull lies inside the polygon, so it keeps every reward and can only drop penalties. The score does not decrease. Some optimum is therefore the hull of a set of rewards, and checking all <span data-tex="2^k">2<sup>k</sup></span> subsets of the <i>k</i> rewards finds it. The draft algorithm of Claim 2.2 runs in polynomial time instead.</p>
+        <p>The boundary is closed, so a penalty on an edge still counts. A segment stands for a polygon thin enough to exclude every point off it, and a lone reward for a tiny polygon around it.</p>
       </details>
     </section>
 
