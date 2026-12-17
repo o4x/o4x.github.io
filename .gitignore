@@ -1,6 +1,7 @@
 *
 !/.gitignore
 !/.nojekyll
+!/favicon.svg
 !/*.html
 !/*.js
 !/*.css

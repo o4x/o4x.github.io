@@ -1,6 +1,5 @@
 @font-face { font-family:CM; src:url(cm/cmunrm.woff) format("woff"); font-display:swap; }
 @font-face { font-family:CM; font-style:italic; src:url(cm/cmunti.woff) format("woff"); font-display:swap; }
-:root { --ink:#191c25; --blue:#2449b6; --muted:#595e6a; --rule:#d3d5da; --paper:#fcfbf7; }
 body { margin:0; color:var(--ink); background:var(--paper); font:1.2rem/1.55 CM,Georgia,serif; }
 main { max-width:42rem; margin:auto; padding:0 6vw 5rem; }
 nav, .label, time, .eyebrow, footer { font:.83rem/1.5 ui-monospace,"Courier New",monospace; color:var(--muted); }

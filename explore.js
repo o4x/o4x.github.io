@@ -61,8 +61,8 @@ function start() {
     // A cubic Bézier with the endpoint derivatives traces y = x³ exactly.
     const curve = `M${point(left)} C${X(left + span/3)},${Y(left ** 3 + span * left ** 2)}
       ${X(right - span/3)},${Y(right ** 3 - span * right ** 2)} ${point(right)}`;
-    let drawing = `<path d="${curve}" fill="none" stroke="#9299aa" stroke-width="1.6"/>
-      <path d="M${point(a)} L${point(b)} L${point(c)} Z" fill="#2449b617"
+    let drawing = `<path d="${curve}" fill="none" stroke="var(--guide)" stroke-width="1.6"/>
+      <path d="M${point(a)} L${point(b)} L${point(c)} Z" fill="var(--shade)"
         stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/>
       <path d="M${X(b)} 4 V${h-40}" stroke="var(--blue)" stroke-dasharray="3 4" opacity=".55"/>
       <path d="M12 ${h-38} H${w-12}" stroke="var(--rule)"/>`;
@@ -90,7 +90,7 @@ function start() {
     const direction = Math.sign(distance);
     const tip = 130 - 94 * direction;
     detail.innerHTML = `<text x="115" y="19" text-anchor="middle">Vertical slice at x = ${format(b)}</text>
-      <path d="M48 36 V224" stroke="#9299aa"/>
+      <path d="M48 36 V224" stroke="var(--guide)"/>
       ${direction ? `<path d="M48 130 V${tip}" stroke="var(--blue)" stroke-width="5"/>
         <path d="M40 ${tip + 10 * direction} L48 ${tip} L56 ${tip + 10 * direction}" stroke="var(--blue)" stroke-width="3" fill="none"/>` : ''}
       ${[1, 0, -1].map(offset => {

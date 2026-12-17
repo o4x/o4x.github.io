@@ -55,7 +55,7 @@ function draw() {
     marker.setAttribute('transform', `translate(${x} ${y})`);
     marker.setAttribute('aria-label', `Weight ${label} at ${x}, ${y}. Move with arrow keys.`);
     marker.querySelector('text').textContent = label;
-    marker.style.color = i === 3 ? '#ae3924' : 'var(--blue)';
+    marker.style.color = i === 3 ? 'var(--red)' : 'var(--blue)';
   });
 }
 

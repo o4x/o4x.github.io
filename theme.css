@@ -1,0 +1,56 @@
+:root {
+  color-scheme:light;
+  --paper:#fcfbf7;
+  --ink:#191c25;
+  --muted:#595e6a;
+  --blue:#2449b6;
+  --red:#ae3924;
+  --rule:#d3d5da;
+  --grid:#d5d9e2;
+  --shade:#2449b617;
+  --guide:#9299aa;
+}
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme:dark;
+    --paper:#15181e;
+    --ink:#edece6;
+    --muted:#b0b6c3;
+    --blue:#9abaff;
+    --red:#ff9984;
+    --rule:#404652;
+    --grid:#363d4b;
+    --shade:#9abaff24;
+    --guide:#929db4;
+  }
+}
+nav:has(.theme-picker) { align-items:center; flex-wrap:wrap; }
+nav > :nth-child(2) { margin-left:auto; }
+nav .theme-picker {
+  display:flex;
+  align-items:center;
+  color:var(--blue);
+  gap:.25rem;
+  cursor:pointer;
+}
+nav .theme-picker select {
+  font:inherit;
+  min-height:2.25rem;
+  padding:0;
+  border:0;
+  color:inherit;
+  background:var(--paper);
+  cursor:pointer;
+}
+nav .theme-picker:hover { color:var(--ink); }
+nav .theme-picker select:focus-visible { outline:2px solid var(--blue); }
+.theme-picker:not([data-mode="dark"]) .moon,
+.theme-picker:not([data-mode="light"]) .sun,
+.theme-picker:not([data-mode="device"]) .device { display:none; }
+@media (max-width:720px) {
+  nav:has(.theme-picker) > :nth-child(2) { order:1; width:100%; margin:0; }
+  nav .theme-picker { margin-left:auto; }
+}
+@media print {
+  nav .theme-picker { display:none; }
+}

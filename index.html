@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reza Dalman — Algorithms &amp; lower bounds</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="katex/katex.min.css">
   <script defer src="katex/katex.min.js"></script>
   <script defer src="notebook.js"></script>
   <style>
     @font-face { font-family:CM; src:url(cm/cmunrm.woff) format("woff"); font-display:swap; }
     @font-face { font-family:CM; font-style:italic; src:url(cm/cmunti.woff) format("woff"); font-display:swap; }
-    :root { --ink:#191c25; --blue:#2449b6; --muted:#595e6a; --rule:#d3d5da; --paper:#fcfbf7; }
     body { margin:0; background:var(--paper); color:var(--ink); font:1.2rem/1.5 CM,Georgia,serif; }
     main { max-width:51rem; margin:auto; padding:0 6vw 3rem; }
     nav, .label, figcaption, summary { font: .82rem/1.5 ui-monospace, "Courier New", monospace; }
@@ -49,7 +51,7 @@
     .example { display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:center; }
     .label { letter-spacing:.09em; text-transform:uppercase; }
     figure { margin:0; }
-    figure svg { width:100%; display:block; color:var(--blue); background:radial-gradient(#d5d9e2 .8px,transparent 1px) center / 16px 16px; }
+    figure svg { width:100%; display:block; color:var(--blue); background:radial-gradient(var(--grid) .8px,transparent 1px) center / 16px 16px; }
     figure text { paint-order:stroke; stroke:var(--paper); stroke-width:4; }
     figure g { cursor:grab; touch-action:none; user-select:none; }
     figure g:active { cursor:grabbing; }
@@ -150,8 +152,8 @@
         </div>
         <figure>
         <svg viewBox="0 0 300 210" role="group" aria-label="Move the four points. Blue shading shows an optimal hull.">
-          <polygon id="outline" fill="none" stroke="#969eb4" stroke-dasharray="3 4"/>
-          <polygon id="region" fill="#2449b615" stroke="currentColor" stroke-width="2"/>
+          <polygon id="outline" fill="none" stroke="var(--guide)" stroke-dasharray="3 4"/>
+          <polygon id="region" fill="var(--shade)" stroke="currentColor" stroke-width="2"/>
         </svg>
         <figcaption>
           <label for="penalty">Penalty</label>
