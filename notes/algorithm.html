@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matching the max-plus matrix product exponent · Note 04</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
 <script src="../theme.js"></script>
 <link rel="stylesheet" href="../theme.css">
 <link rel="stylesheet" href="../katex/katex.min.css">
@@ -14,7 +17,8 @@
 </head>
 <body>
 <main>
-<nav><a href="../index.html#results">← Research</a><span>Note 04 · Algorithms</span></nav>
+<nav><div><a href="../index.html" data-sym="⌂">home</a><a href="../explore.html" data-sym="∇">lab</a></div></nav>
+  <p class="eyebrow">Note 04 · Algorithms</p>
 <h1>Matching the max-plus matrix product exponent</h1>
 <p>Given <i>n</i> planar points with signed weights, find a convex polygon maximizing the weight inside or on its boundary. There is no limit on the number of sides. A negative point on an edge counts, even when it is not a vertex.</p>
 <p>The basic operation is to join a chain ending at <i>a</i> to one starting there. Maximizing over the join point looks like a max-plus matrix product:</p>

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Extending the lower bound to four-point tests · Note 06</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
   <script src="../theme.js"></script>
   <link rel="stylesheet" href="../theme.css">
   <link rel="stylesheet" href="../katex/katex.min.css">
@@ -14,7 +17,8 @@
 </head>
 <body>
 <main>
-  <nav><a href="../index.html#results">← Research</a><span>Note 06 · Geometry queries</span></nav>
+  <nav><div><a href="../index.html" data-sym="⌂">home</a><a href="../explore.html" data-sym="∇">lab</a></div></nav>
+  <p class="eyebrow">Note 06 · Geometry queries</p>
   <h1>Extending the lower bound to four-point tests</h1>
   <p>A convex polygon scores the sum of the weights of all input points inside it or on its boundary. Suppose the labels and weights are known, but coordinates are hidden. How many geometric tests does it take to tell whether the maximum score is 2 or 3?</p>
   <p><strong>Draft theorem.</strong> On <i>N</i> real planar points in general position (no three collinear), the worst-case expected cost is <span data-tex="\Omega(N^2)">Ω(N²)</span> queries, even with error probability at most one third on each input. A query returns the sign of either:</p>

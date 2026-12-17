@@ -77,8 +77,7 @@ function start() {
       drawing += `<g opacity="${selected ? 1 : .55}">
         <title>(${x}, ${x ** 3}); guards at ${x ** 3 - .25} and ${x ** 3 + .25}</title>
         <path d="M${px} ${py} V${h-38}" stroke="var(--rule)" stroke-dasharray="2 4"/>
-        <circle cx="${px}" cy="${Y(x ** 3 + .25)}" r="3" fill="var(--red)"/>
-        <circle cx="${px}" cy="${Y(x ** 3 - .25)}" r="3" fill="var(--red)"/>
+        <path d="M${px - 8} ${Y(x ** 3 + .25)} h16 M${px - 8} ${Y(x ** 3 - .25)} h16" stroke="var(--red)" stroke-width="2.5"/>
         <circle cx="${px}" cy="${py}" r="${selected ? 5 : 3.5}" fill="var(--blue)"/>
         ${showLabel ? `<text x="${px}" y="${label}" text-anchor="middle" style="fill:${selected ? 'var(--blue)' : 'var(--ink)'}">${format(x)}</text>` : ''}
       </g>`;
@@ -99,7 +98,9 @@ function start() {
         const label = offset ? `${offset > 0 ? 'Upper' : 'Lower'} guard` : 'Reward';
         return `<g transform="translate(48 ${y})">
           ${caught ? '<circle r="12" fill="none" stroke="var(--blue)" stroke-width="2"/>' : ''}
-          <circle r="6" fill="${offset ? 'var(--red)' : 'var(--blue)'}" stroke="var(--paper)" stroke-width="1.5"/>
+          ${offset
+            ? '<rect x="-8" y="-3" width="16" height="6" rx="1" fill="var(--red)" stroke="var(--paper)" stroke-width="1.5"/>'
+            : '<circle r="6" fill="var(--blue)" stroke="var(--paper)" stroke-width="1.5"/>'}
           <text x="24" y="-2">${label}${caught ? ' · caught' : ''}</text>
           <text x="24" y="17" style="fill:var(--muted)">y = ${format(b ** 3 + offset / 4)}</text>
         </g>`;

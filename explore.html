@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>From 3SUM to convex enclosure</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
   <script src="theme.js"></script>
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="explore.css">
@@ -12,12 +15,12 @@
 </head>
 <body>
   <main>
-    <nav><a href="index.html">← Home</a><a href="notes/3sum.html">Read the proof →</a></nav>
+    <nav><div><a href="index.html" data-sym="⌂">home</a><a href="explore.html" aria-current="page" data-sym="∇">lab</a></div></nav>
     <header>
       <div class="label">Interactive reduction</div>
       <h1>From 3SUM to convex enclosure</h1>
-      <p>Can three distinct integers sum to zero? Put a blue reward (+1) at each
-        (<i>x</i>, <i>x</i>³) and a red guard (−1) a quarter unit above and below it.
+      <p>Can three distinct integers sum to zero? Put a reward (+1, blue dot) at each
+        (<i>x</i>, <i>x</i>³) and a guard (−1, red dash) a quarter unit above and below it.
         Try to enclose three rewards in a convex polygon without taking a guard.</p>
     </header>
     <noscript>Enable JavaScript to explore the triples.</noscript>

@@ -7,9 +7,9 @@
 !/*.css
 !/notes/
 !/notes/*.html
-!/cm/
-!/cm/*.woff
-!/cm/LICENSE.txt
+!/fonts/
+!/fonts/*.woff2
+!/fonts/LICENSE-*
 !/katex/
 !/katex/LICENSE
 !/katex/katex.min.css

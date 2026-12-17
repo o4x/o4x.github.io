@@ -8,11 +8,13 @@ const start = [[40, 160], [130, 40], [260, 160], [130, 110]];
 const rewards = [4, 5, 7];
 const pairs = [[0, 1], [1, 2], [2, 0]];
 const points = start.slice();
-const markers = points.map(() => {
+const markers = points.map((_, i) => {
   const marker = document.createElementNS(svg.namespaceURI, 'g');
   marker.setAttribute('tabindex', '0');
   marker.setAttribute('fill', 'currentColor');
-  marker.innerHTML = '<circle r="5"/><text text-anchor="middle" y="-10"></text>';
+  marker.innerHTML = '<circle class="hit" r="5"/>' + (i === 3
+    ? '<rect x="-7" y="-2.5" width="14" height="5" rx="1"/>'
+    : '<circle r="5"/>') + '<text text-anchor="middle" y="-10"></text>';
   svg.append(marker);
   return marker;
 });
