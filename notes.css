@@ -13,7 +13,7 @@ summary { color:var(--blue); font:500 var(--small)/1.5 var(--mono); }
 blockquote, .theorem { margin:1.75rem 0; padding:1rem 1.25rem; border-left:3px solid var(--blue); border-radius:0 4px 4px 0; background:var(--surface); }
 .theorem > :first-child { margin-top:0; }
 .theorem > :last-child { margin-bottom:0; }
-pre, .katex-display, .equation, .display { overflow-x:auto; padding:.35rem 0; }
+pre, .equation, .display { overflow-x:auto; padding:.35rem 0; }
 .katex-display > .katex { width:max-content; min-width:100%; }
 .display .katex-display { margin:0; }
 .display [data-tex] { display:block; }
@@ -26,8 +26,16 @@ time { font:500 var(--small)/1.5 var(--mono); color:var(--muted); }
 .entry h2 { margin-top:.5rem; }
 footer { border-top:1px solid var(--rule); padding-top:1.5rem; margin-top:3rem; font:var(--small)/1.6 var(--mono); color:var(--muted); }
 :target { scroll-margin-top:1rem; }
-@media (max-width:560px) {
-  [data-tex] { display:inline-block; max-width:100%; overflow-x:auto; vertical-align:middle; }
+@media (max-width:640px) {
+  h1 { font-size:clamp(1.7rem,7.4vw,2rem); line-height:1.18; }
+  h2 { margin-top:2rem; }
+  .eyebrow { margin-top:1.25rem; line-height:1.8; }
+  .eyebrow a { white-space:nowrap; }
+  blockquote, .theorem { padding:.65rem .9rem; }
+  .display { text-align:left; font-size:.95em; }
+  .display .katex-display { width:max-content; min-width:100%; }
+  .entry .label { display:flex; flex-wrap:wrap; align-items:center; gap:0 .45rem; }
+  .entry .label a { padding:.5rem 0; }
 }
 @media print {
   body { background:white; color:black; font-size:11pt; }

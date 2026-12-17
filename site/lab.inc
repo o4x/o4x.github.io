@@ -5,6 +5,11 @@
     <section id="enclosure" aria-labelledby="enclosure-title">
       <h2 id="enclosure-title" data-n="1">Convex enclosure playground</h2>
       <p><span class="kind">Problem.</span> Choose a convex polygon that maximizes the sum of the weights inside it or on its boundary.</p>
+      <div class="controls placement" role="group" aria-label="Point type for empty space">
+        <span>Tap to add</span>
+        <button type="button" data-place="3" aria-pressed="true">reward</button>
+        <button type="button" data-place="-3" aria-pressed="false">penalty</button>
+      </div>
       <figure>
         <svg viewBox="0 0 520 320" role="group" aria-label="Weighted points. Blue hatching shows an optimal hull; the dashed outline is the hull of all rewards.">
           <defs>
@@ -36,7 +41,7 @@
           <button type="button" data-preset="ties">ties</button>
           <button type="button" data-preset="random">random</button>
         </div>
-        <figcaption><span class="kind">Figure 1.</span> Drag a point or use the arrow keys; <kbd>+</kbd> and <kbd>−</kbd> change its weight and <kbd>Delete</kbd> removes it. Click empty space to add a reward, shift-click for a penalty. In the trap, drag the penalty onto an edge. What happens exactly on the edge?</figcaption>
+        <figcaption><span class="kind">Figure 1.</span> Drag a point or select it to change its weight. <span class="desktop-tip">Use the arrow keys to move it, <kbd>+</kbd> and <kbd>−</kbd> to reweight it, or <kbd>Delete</kbd> to remove it. Click empty space to add a reward, shift-click for a penalty.</span> In the trap, drag the penalty onto an edge. What happens exactly on the edge?</figcaption>
       </figure>
       <p class="share"><a id="point-link">Link to this instance</a></p>
       <p id="load-warning" role="status"></p>

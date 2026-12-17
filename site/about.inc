@@ -1,5 +1,13 @@
-<h1>About this notebook</h1>
-    <p>I’m interested in algorithms, complexity, and the limits of proofs. When an argument rules out a fast algorithm, I want to know which restrictions make the argument work.</p>
+<h1>About me</h1>
+    <p>I’m <strong>$author</strong>. I study algorithms, complexity, and the limits of proofs. When an argument rules out a fast algorithm, I want to know which restrictions make the argument work.</p>
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Questions and corrections are welcome. If you’re writing about a proof, a link to the step you’re looking at helps.</p>
+      <address>
+        <div>Email <a href="mailto:8reza0@gmail.com">8reza0@gmail.com</a></div>
+        <div>Telegram <a href="https://t.me/reza_dalman">@reza_dalman</a></div>
+      </address>
+    </section>
     <section>
       <h2>How to read the notebook</h2>
       <p>Start with a <a href="research.html">problem</a> to compare models, open a <a href="notes.html">note</a> for the full argument, or try a small instance in the <a href="lab.html">lab</a>.</p>

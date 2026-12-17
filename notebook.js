@@ -283,13 +283,21 @@ function random() {
   load(list);
 }
 
-svg.addEventListener('pointerdown', event => {
+const placement = document.querySelectorAll('[data-place]');
+for (const button of placement) {
+  button.addEventListener('click', () => {
+    for (const option of placement) option.setAttribute('aria-pressed', String(option === button));
+  });
+}
+
+byId('canvas').addEventListener('click', event => {
   if (points.length >= MAX) return;
   const cursor = toSvg(event);
   const x = Math.max(18, Math.min(W - 18, Math.round(cursor.x)));
   const y = Math.max(30, Math.min(H - 14, Math.round(cursor.y)));
   if (!free(x, y)) return;
-  const p = add(x, y, event.shiftKey ? -3 : 3);
+  const mode = document.querySelector('[data-place][aria-pressed="true"]');
+  const p = add(x, y, event.shiftKey || (mode.offsetWidth && mode.dataset.place === '-3') ? -3 : 3);
   p.el.focus({ preventScroll: true });
   select(p);
 });

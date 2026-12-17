@@ -19,9 +19,18 @@ python3 -m http.server --bind 127.0.0.1
 validates without writing and fails on stale output. Commit source and
 generated files together. The build does not fetch external references.
 
-## Add a note
+## Publication boundary
 
-Create `site/notes/<id>.md` with a stable lowercase slug, unused positive
+The six research editions in `site/notes/` and their bibliography are
+published snapshots. Edit those editions in the research workspace and
+export by note ID. Keep the public checkout independently buildable: the
+generator reads only this repository. Layouts, experiments, technique
+descriptions and rendering belong here. Only explicitly exported standalone
+checks belong in `verification/`.
+
+## Note format
+
+Each `site/notes/<id>.md` uses a stable lowercase slug, unused positive
 number and an ISO revision date. Example `site/notes/threshold.md`:
 
 ```markdown

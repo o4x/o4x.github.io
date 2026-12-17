@@ -13,6 +13,7 @@ root = Path(__file__).resolve().parent
 site = root / "site"
 layout = Template((site / "page.tpl").read_text())
 base = "https://o4x.github.io/"
+author = "Reza Dalman"
 menu = {"index": ("home", "⌂"), "research": ("research", "∑"),
         "questions": ("questions", "?"),
         "notes": ("notes", "§"), "lab": ("lab", "∇"), "about": ("about", "i")}
@@ -23,7 +24,9 @@ notes = load_notes()
 graph = dependencies(notes)
 entries = questions.collect(notes)
 bodies = {page: (site / f"{page}.inc").read_text().strip() for page in [*menu, "explore"]}
-bodies.update({f"notes/{slug}": note_page(note) for slug, note in notes.items()})
+for page in ("index", "about"):
+    bodies[page] = bodies[page].replace("$author", escape(author))
+bodies.update({f"notes/{slug}": note_page(note, author) for slug, note in notes.items()})
 titles = {page: re.search(r"<h1\b[^>]*>(.*?)</h1>", body)[1] for page, body in bodies.items()}
 proofs = {slug: n["proof"] for slug, n in notes.items() if n.get("proof")}
 
@@ -147,7 +150,7 @@ for page, body in bodies.items():
     if note:
         body += questions.boundaries(notes[path.stem])
         body += related_reading(path.stem, notes, graph)
-    html = layout.substitute(title=titles[page], canonical=canonical, head=header(page, prefix, css),
+    html = layout.substitute(title=titles[page], author=escape(author), canonical=canonical, head=header(page, prefix, css), prefix=prefix,
                              links=navigation(page, prefix), github=(site / "github.inc").read_text(), body=body)
     output[f"{page}.html"] = html
 

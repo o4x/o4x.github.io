@@ -1,5 +1,6 @@
-<h1>Research notebook</h1>
-    <p>I study algorithms and the limits of computational models. What can we prove about a problem once we specify exactly what an algorithm may do?</p>
+<h1>My Mathematical Notebook</h1>
+    <p class="byline"><a href="about.html" rel="author">$author</a> · <a href="about.html#contact">Contact</a></p>
+    <p>This is my mathematical sketchbook. I use it to share ideas I’m working on, proofs I’ve written, and questions I’m still thinking about.</p>
 
     <section id="research">
       <h2 data-n="1">Research</h2>

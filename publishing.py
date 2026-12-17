@@ -126,12 +126,14 @@ def render_body(note):
     return str(soup)
 
 
-def note_page(note):
+def note_page(note, author):
     slug = note["id"]
     return (f'<p class="eyebrow">Note {note["number"]:02d} · {STATUS[note["status"]]} · '
             f'<time datetime="{note["revised"]}">{note["revised"]}</time> · '
             f'<a href="https://github.com/o4x/o4x.github.io/commits/main/notes/{slug}.html">Revision history</a></p>\n'
-            f'<h1>{escape(note["title"])}</h1>\n{render_body(note)}')
+            f'<h1>{escape(note["title"])}</h1>\n'
+            f'<p class="byline"><a href="../about.html" rel="author">{escape(author)}</a> · '
+            f'<a href="../about.html#contact">Contact</a></p>\n{render_body(note)}')
 
 
 def dependencies(notes):

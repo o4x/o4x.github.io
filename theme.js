@@ -48,7 +48,34 @@
   apply();
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('main').append(picker);
-    document.querySelector('nav')?.append(toggle);
+    const nav = document.querySelector('nav');
+    const menu = nav.querySelector('.menu-toggle');
+    const github = nav.querySelector('.github-link');
+    const links = nav.querySelector('#nav-links');
+    const mobile = matchMedia('(max-width:640px)');
+    function setMenu(open) {
+      menu.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    function arrangeNav() {
+      setMenu(false);
+      if (mobile.matches) menu.before(github, toggle);
+      else {
+        links.append(github);
+        nav.append(toggle);
+      }
+    }
+    arrangeNav();
+    menu.hidden = false;
+    mobile.addEventListener('change', arrangeNav);
+    menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menu.focus();
+      }
+    });
+    window.addEventListener('pageshow', () => setMenu(false));
   });
   picker.addEventListener('click', event => {
     if (event.target.matches('button')) choose(event.target.value);

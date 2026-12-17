@@ -13,6 +13,8 @@
 !/site/techniques.yml
 !/site/notes/
 !/site/notes/*.md
+!/verification/
+!/verification/*.py
 !/.nojekyll
 !/favicon.svg
 !/robots.txt
