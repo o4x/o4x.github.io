@@ -37,6 +37,12 @@ lean -DwarningAsError=true verification/CubicGap.lean
 ```
 
 Elan reads the pinned `lean-toolchain`. The Lean proof uses only `Std`.
+`CubicGap.signed_enclosure` proves the output size, arithmetic count and
+exact optimum. `CubicGap.polygon_optimum` specializes the upper bound to
+finite intersections of closed integer half-planes and gives four attaining
+walls. Heights are scaled by eight. The arithmetic count excludes memory
+operations and bit complexity.
+
 The gadget check enumerates reward subsets of size at least two: any smaller
 hull scores at most one, and two adjacent rewards attain at least two.
 Heights are multiplied by four, so all boundary tests use exact integers.
