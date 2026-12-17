@@ -118,6 +118,7 @@ function start() {
       : 'The chord passes through the middle reward. A thin polygon around this segment collects all three rewards and misses every guard.';
     byId('score').textContent = `Hull: ${rewards} rewards − ${guards} guard${guards === 1 ? '' : 's'} = ${format(rewards - guards)}`;
     byId('opt').textContent = `Whole set: OPT = ${witness < 0 ? 2 : 3}`;
+    experimentLink(byId('triple-link'), { set: values.join(','), triple: select.selectedIndex }, 'triple');
     drawPlot();
     drawDetail(b, distance);
   }
@@ -163,7 +164,14 @@ function start() {
       render();
     });
   }
+  const params = new URLSearchParams(location.search);
+  if (params.has('set')) input.value = params.get('set');
   apply();
+  const index = Number(params.get('triple'));
+  if (triples && params.has('triple') && Number.isInteger(index) && index >= 0 && index < triples.length) {
+    select.selectedIndex = index;
+    render();
+  }
   new ResizeObserver(drawPlot).observe(plot);
 }
 

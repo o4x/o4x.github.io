@@ -1,85 +1,89 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A max-plus circuit lower bound for signed convex enclosure</title>
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
-<script src="../theme.js"></script>
-<link rel="stylesheet" href="../theme.css">
-<link rel="stylesheet" href="../katex/katex.min.css">
-<link rel="stylesheet" href="../notes.css">
-<script defer src="../katex/katex.min.js"></script>
-<script defer src="../notes.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A max-plus circuit lower bound for signed convex enclosure</title>
+  <link rel="canonical" href="https://o4x.github.io/notes/circuits.html">
+  <link rel="icon" href="../favicon.svg?v=0d129f301c4f" type="image/svg+xml">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+  <script src="../theme.js?v=1cbc881b3f73"></script>
+  <link rel="stylesheet" href="../theme.css?v=325128bc7961">
+  <link rel="stylesheet" href="../katex/katex.min.css?v=19095127357e">
+  <script defer src="../katex/katex.min.js?v=e8d885505949"></script>
+  <script defer src="../notes.js?v=85072c183c0e"></script>
+  <link rel="stylesheet" href="../notes.css?v=0ba4705ae69d">
 </head>
 <body>
-<main>
-<nav><div><a href="../index.html" data-sym="⌂">home</a><a href="../explore.html" data-sym="∇">lab</a></div></nav>
-  <p class="eyebrow">Note 03 · Unreviewed draft</p>
+  <main>
+    <nav aria-label="Main">
+      <div><a href="../index.html" data-sym="⌂">home</a><a href="../research.html" data-sym="∑">research</a><a href="../questions.html" data-sym="?">questions</a><a href="../notes.html" data-sym="§" aria-current="location">notes</a><a href="../lab.html" data-sym="∇">lab</a><a href="../about.html" data-sym="i">about</a></div>
+      <a class="github-link" href="https://github.com/o4x/o4x.github.io" aria-label="Source on GitHub" title="Source on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+      </a>
+    </nav>
+    <p class="eyebrow">Note 03 · Unreviewed draft · <time datetime="2026-12-17">2026-12-17</time> · <a href="https://github.com/o4x/o4x.github.io/commits/main/notes/circuits.html">Revision history</a></p>
 <h1>A max-plus circuit lower bound for signed convex enclosure</h1>
-<p>Fix <i>N</i> planar sites. Give each a real weight, possibly negative. What is the greatest total weight inside or on a convex polygon with any number of sides? A polygon missing all sites scores zero.</p>
-<p><strong>Claim.</strong> In the worst case, computing this one value for every weight vector takes <span data-tex="\Theta(N^3)">Θ(N³)</span> binary maximum gates. The circuit is a finite directed acyclic graph. It may reuse outputs, add for free and start from any real affine functions of the weights chosen for this geometry. The hard sites can be in general position.</p>
+<p id="statement">Fix <em>N</em> planar sites. Give each a real weight, possibly negative. What is the greatest total weight inside or on a convex polygon with any number of sides? A polygon missing all sites scores zero.</p>
+<p><strong>Claim.</strong> In the worst case, computing this one value for every weight vector takes <span data-tex="\Theta(N^3)">\Theta(N^3)</span> binary maximum gates. The circuit is a finite directed acyclic graph. It may reuse outputs, add for free and start from any real affine functions of the weights chosen for this geometry. The hard sites can be in general position.</p>
 <p>Why should one answer cost so much? A polygon selects a binary vector, its <em>mask</em>. The construction below singles out a cubic family of masks in which every pair is joined by a polytope edge. That forces the circuit to connect the whole family, at a cost of at most one connection per maximum gate.</p>
-
-<h2>1. From edges to gates</h2>
-<p>Let <i>S</i> be any finite set of vectors. Its support function is <span data-tex="f(w)=\max_{s\in S}s\cdot w">f(w) = max over s in S of s · w</span>. For enclosure take all feasible masks. An exposed face consists of all points of the convex hull maximizing a fixed linear functional.</p>
-<p><strong>Lemma.</strong> Suppose an exposed face <i>P</i> of <span data-tex="\operatorname{conv}(S)">conv(S)</span> has vertex set <i>V</i> of size at least two, and every two vertices span an edge of <i>P</i>. Any circuit as above for <i>f</i> needs at least <span data-tex="|V|-1">|V| − 1</span> maximum gates.</p>
-<p><strong>Restrict the circuit.</strong> Evaluate at <i>tw</i>, divide by positive <i>t</i> and let <i>t</i> tend to infinity. Addition and maximum commute with this limit, so intercepts disappear and the output remains <i>f(w)</i>. Expand each gate as a maximum of linear forms. Their coefficient vectors form a finite set: maximum takes union, addition takes all pairwise sums. The output set has convex hull <span data-tex="\operatorname{conv}(S)">conv(S)</span>, since a point outside either hull could be strictly separated and would distinguish their support functions.</p>
-<p>At each gate retain only vectors maximizing the functional exposing <i>P</i>. At addition this keeps all sums of retained vectors; at maximum it keeps the winning input or both on a tie. Thus the retained output set <i>R</i> spans <i>P</i> by convex combinations, and <span data-tex="V\subseteq R\subseteq P">V ⊆ R ⊆ P</span>. Real coefficients can produce nonvertices. We will count only contacts with vertices.</p>
-<p><strong>What can one gate contribute?</strong> Unfold the graph into a tree. A term chooses one surviving input at each visited maximum and both at each addition. Distinguish one visited occurrence of gate <i>g</i>. Its vector <i>x</i> and the sum <i>c</i> from outside that occurrence give the term <i>x + c</i>. Let <i>G</i> be the retained vectors at <i>g</i> and <i>C</i> all such outside sums over all occurrences and terms. Substituting any term of <i>g</i> into the distinguished position gives</p>
-<p class="display"><span data-tex="G+C\subseteq R,\qquad V_g=V\cap(G+C).">G + C ⊆ R, Vᵍ = V ∩ (G + C).</span></p>
-<p>Here <span data-tex="V_g">Vᵍ</span> is the contact set. Substitution works even with sharing: in the formal expansion of a sum, repeated occurrences can choose terms independently.</p>
-<p>Each contact has a unique decomposition <span data-tex="v=x_g(v)+c_g(v)">v = xᵍ(v) + cᵍ(v)</span>. Indeed, if <span data-tex="x+c=x'+c'=v">x + c = x′ + c′ = v</span>, then the crossed sums <i>x + c′</i> and <i>x′ + c</i> lie in <i>P</i> and average to the vertex <i>v</i>. Both must equal <i>v</i>, forcing equality of the two parts.</p>
-<p>Now cross the decompositions of distinct contacts <i>u, v</i>. The average lies on their edge, so both crossed sums lie on it: a supporting functional attaining its maximum at the average must do so at both points. Subtracting <i>v</i> from the first crossed sum gives</p>
-<p class="display"><span data-tex="x_g(u)-x_g(v)=\lambda(u-v),\quad 0\le\lambda\le1.">xᵍ(u) − xᵍ(v) = λ(u − v), 0 ≤ λ ≤ 1.</span></p>
-<p>If the two contributions agree, the difference between any third contribution and their common value is parallel to both <i>w − u</i> and <i>w − v</i>, where <i>w</i> is the third contact. Three vertices cannot be collinear, so that difference vanishes. Thus a gate whose contribution is nonconstant on its contacts, called <em>active</em>, is injective there.</p>
-<p><strong>Count connections.</strong> Make a graph on <i>V</i>. For each active maximum gate take the two sets of contacts realizable through its first and second inputs, respectively. If both sets are nonempty, join one representative of each, ignoring loops. This adds at most one edge per original gate.</p>
+<h2 id="lemma">1. From edges to gates</h2>
+<p>Let <em>S</em> be any finite set of vectors. Its support function is <span data-tex="f(w)=\max_{s\in S}s\cdot w">f(w)=\max_{s\in S}s\cdot w</span>. For enclosure take all feasible masks. An exposed face consists of all points of the convex hull maximizing a fixed linear functional.</p>
+<p><strong>Lemma.</strong> Suppose an exposed face <em>P</em> of <span data-tex="\operatorname{conv}(S)">\operatorname{conv}(S)</span> has vertex set <em>V</em> of size at least two, and every two vertices span an edge of <em>P</em>. Any circuit as above for <em>f</em> needs at least <span data-tex="|V|-1">|V|-1</span> maximum gates.</p>
+<p><strong>Restrict the circuit.</strong> Evaluate at <em>tw</em>, divide by positive <em>t</em> and let <em>t</em> tend to infinity. Addition and maximum commute with this limit, so intercepts disappear and the output remains <em>f(w)</em>. Expand each gate as a maximum of linear forms. Their coefficient vectors form a finite set: maximum takes union, addition takes all pairwise sums. The output set has convex hull <span data-tex="\operatorname{conv}(S)">\operatorname{conv}(S)</span>, since a point outside either hull could be strictly separated and would distinguish their support functions.</p>
+<p>At each gate retain only vectors maximizing the functional exposing <em>P</em>. At addition this keeps all sums of retained vectors; at maximum it keeps the winning input or both on a tie. Thus the retained output set <em>R</em> spans <em>P</em> by convex combinations, and <span data-tex="V\subseteq R\subseteq P">V\subseteq R\subseteq P</span>. Real coefficients can produce nonvertices. We will count only contacts with vertices.</p>
+<p><strong>What can one gate contribute?</strong> Unfold the graph into a tree. A term chooses one surviving input at each visited maximum and both at each addition. Distinguish one visited occurrence of gate <em>g</em>. Its vector <em>x</em> and the sum <em>c</em> from outside that occurrence give the term <em>x + c</em>. Let <em>G</em> be the retained vectors at <em>g</em> and <em>C</em> all such outside sums over all occurrences and terms. Substituting any term of <em>g</em> into the distinguished position gives</p>
+<p class="display"><span data-tex="G+C\subseteq R,\qquad V_g=V\cap(G+C).">G+C\subseteq R,\qquad V_g=V\cap(G+C).</span></p>
+<p>Here <span data-tex="V_g">V_g</span> is the contact set. Substitution works even with sharing: in the formal expansion of a sum, repeated occurrences can choose terms independently.</p>
+<p>Each contact has a unique decomposition <span data-tex="v=x_g(v)+c_g(v)">v=x_g(v)+c_g(v)</span>. Indeed, if <span data-tex="x+c=x'+c'=v">x+c=x'+c'=v</span>, then the crossed sums <em>x + c′</em> and <em>x′ + c</em> lie in <em>P</em> and average to the vertex <em>v</em>. Both must equal <em>v</em>, forcing equality of the two parts.</p>
+<p>Now cross the decompositions of distinct contacts <em>u, v</em>. The average lies on their edge, so both crossed sums lie on it: a supporting functional attaining its maximum at the average must do so at both points. Subtracting <em>v</em> from the first crossed sum gives</p>
+<p class="display"><span data-tex="x_g(u)-x_g(v)=\lambda(u-v),\quad 0\le\lambda\le1.">x_g(u)-x_g(v)=\lambda(u-v),\quad 0\le\lambda\le1.</span></p>
+<p>If the two contributions agree, the difference between any third contribution and their common value is parallel to both <em>w − u</em> and <em>w − v</em>, where <em>w</em> is the third contact. Three vertices cannot be collinear, so that difference vanishes. Thus a gate whose contribution is nonconstant on its contacts, called <em>active</em>, is injective there.</p>
+<p><strong>Count connections.</strong> Make a graph on <em>V</em>. For each active maximum gate take the two sets of contacts realizable through its first and second inputs, respectively. If both sets are nonempty, join one representative of each, ignoring loops. This adds at most one edge per original gate.</p>
 <p>In circuit order, the contacts of every active gate lie in one connected component:</p>
 <ul>
 <li>A leaf contributes a constant vector.</li>
 <li>At addition, both children have all parent contacts. By uniqueness their contributions sum to the parent's on these contacts. At least one child varies there, so its component contains them all.</li>
 <li>At maximum, on each input's set the child contributes the parent's vector. A set of size at least two therefore makes that child active by injectivity. Each nonempty set is connected within a component, including singletons. The sets overlap or the chosen edge connects them if both occur.</li>
 </ul>
-<p>The output contributes <i>v</i> at every vertex <i>v</i>. It is active, so the graph is connected. Its at least <span data-tex="|V|-1">|V| − 1</span> edges prove the lemma.</p>
-
-<h2>2. A cubic family of triangles</h2>
-<p>Choose an integer <span data-tex="n\ge2">n ≥ 2</span> and put <span data-tex="M=48n^2">M = 48n²</span>. Use triples summing to one as planar coordinates, plotting the first two entries. Near each corner of the coordinate triangle put a row of <i>n</i> selectors, indexed from 0 to <i>n − 1</i>:</p>
-<p class="display"><span data-tex="\begin{aligned}A_i&amp;=(1,i/M,-i/M),\\B_j&amp;=(-j/M,1,j/M),\\C_k&amp;=(k/M,-k/M,1).\end{aligned}">Aᵢ = (1, i/M, −i/M), Bⱼ = (−j/M, 1, j/M), Cₖ = (k/M, −k/M, 1).</span></p>
-<p>Add the center <span data-tex="(1/3,1/3,1/3)">(1/3, 1/3, 1/3)</span> and a guard midway between each consecutive pair in each row. A selector triangle <span data-tex="A_iB_jC_k">AᵢBⱼCₖ</span> touches each row only at its selected vertex: the corresponding coordinate of the other two vertices is strictly below one. Thus all guards and unchosen selectors are outside.</p>
-<p>To record which selectors occur together, add a row of probes near side <i>AB</i>. For integers <span data-tex="1-n\le r\le n-2">1 − n ≤ r ≤ n − 2</span> put</p>
-<p class="display"><span data-tex="Q_r=\left(\frac{1-d}{2},\frac{1-d}{2},d\right),\quad d=\frac{r+1/2}{2M}.">Qᵣ = ((1 − d)/2, (1 − d)/2, d), d = (r + 1/2)/(2M).</span></p>
-<p>Rotate coordinates cyclically for the other two sides. With <span data-tex="x=i/M,\ y=j/M">x = i/M, y = j/M</span>, expanding the determinant with rows <span data-tex="A_i,B_j,(u,v,z)">Aᵢ, Bⱼ, (u,v,z)</span> gives <span data-tex="z+xy+xu-yv">z + xy + xu − yv</span>. At the center this and its rotations are positive, so the triangle contains the center strictly. At an <i>AB</i> probe the other two determinants are positive too: their leading coordinate exceeds 1/3 and the remaining terms have absolute sum at most <span data-tex="2n/M+(n/M)^2&lt;1/3">2n/M + (n/M)² &lt; 1/3</span>. The first determinant times <i>2M</i> is</p>
-<p class="display"><span data-tex="r+\tfrac12+i-j+2ij/M-d(i-j).">r + 1/2 + i − j + 2ij/M − d(i − j).</span></p>
-<p>The final two terms together have magnitude below <span data-tex="3n^2/M&lt;1/2">3n²/M &lt; 1/2</span>. Thus exactly the probes with <span data-tex="r\ge j-i">r ≥ j − i</span> are inside. Their count is <i>n − 1 + i − j</i>. Summing cyclically cancels the differences, leaving <i>3(n − 1)</i> probes for every triangle.</p>
-<p>Move each guard slightly toward the center. It now lies strictly inside every triangle formed by the center and two selectors straddling its old position in that row. Choose the moves small enough to preserve all strict exclusions. All required conditions are now finitely many open conditions, so a further small generic perturbation avoids every collinear triple. The site count is <span data-tex="3n+1+3(n-1)+3(2n-2)=12n-8">3n + 1 + 3(n − 1) + 3(2n − 2) = 12n − 8</span>.</p>
-
-<h2>3. Exposing every pair</h2>
-<p>Maximize, in order, center inclusion, negative guard count, selector count and negative probe count. This is one linear objective: multiply the four counts with their indicated signs by descending powers of <i>N + 1</i>, from the cube to one. Each priority dominates all later ones.</p>
-<p>With the center and no guards, convexity allows at most one selector per row. Every triple attains three and forces the probes of its triangle. Since all triangles attain the same minimum probe count, the surviving masks are exactly those <i>n³</i> triangle masks. Each is a vertex: a convex combination equal to a binary vector must agree with it in every coordinate.</p>
+<p>The output contributes <em>v</em> at every vertex <em>v</em>. It is active, so the graph is connected. Its at least <span data-tex="|V|-1">|V|-1</span> edges prove the lemma.</p>
+<h2 id="triangles">2. A cubic family of triangles</h2>
+<p>Choose an integer <span data-tex="n\ge2">n\ge2</span> and put <span data-tex="M=48n^2">M=48n^2</span>. Use triples summing to one as planar coordinates, plotting the first two entries. Near each corner of the coordinate triangle put a row of <em>n</em> selectors, indexed from 0 to <em>n − 1</em>:</p>
+<p class="display"><span data-tex="\begin{aligned}A_i&amp;=(1,i/M,-i/M),\\B_j&amp;=(-j/M,1,j/M),\\C_k&amp;=(k/M,-k/M,1).\end{aligned}">\begin{aligned}A_i&amp;=(1,i/M,-i/M),\\B_j&amp;=(-j/M,1,j/M),\\C_k&amp;=(k/M,-k/M,1).\end{aligned}</span></p>
+<p>Add the center <span data-tex="(1/3,1/3,1/3)">(1/3,1/3,1/3)</span> and a guard midway between each consecutive pair in each row. A selector triangle <span data-tex="A_iB_jC_k">A_iB_jC_k</span> touches each row only at its selected vertex: the corresponding coordinate of the other two vertices is strictly below one. Thus all guards and unchosen selectors are outside.</p>
+<p>To record which selectors occur together, add a row of probes near side <em>AB</em>. For integers <span data-tex="1-n\le r\le n-2">1-n\le r\le n-2</span> put</p>
+<p class="display"><span data-tex="Q_r=\left(\frac{1-d}{2},\frac{1-d}{2},d\right),\quad d=\frac{r+1/2}{2M}.">Q_r=\left(\frac{1-d}{2},\frac{1-d}{2},d\right),\quad d=\frac{r+1/2}{2M}.</span></p>
+<p>Rotate coordinates cyclically for the other two sides. With <span data-tex="x=i/M,\ y=j/M">x=i/M,\ y=j/M</span>, expanding the determinant with rows <span data-tex="A_i,B_j,(u,v,z)">A_i,B_j,(u,v,z)</span> gives <span data-tex="z+xy+xu-yv">z+xy+xu-yv</span>. At the center this and its rotations are positive, so the triangle contains the center strictly. At an <em>AB</em> probe the other two determinants are positive too: their leading coordinate exceeds 1/3 and the remaining terms have absolute sum at most <span data-tex="2n/M+(n/M)^2&lt;1/3">2n/M+(n/M)^2&lt;1/3</span>. The first determinant times <em>2M</em> is</p>
+<p class="display"><span data-tex="r+\tfrac12+i-j+2ij/M-d(i-j).">r+\tfrac12+i-j+2ij/M-d(i-j).</span></p>
+<p>The final two terms together have magnitude below <span data-tex="3n^2/M&lt;1/2">3n^2/M&lt;1/2</span>. Thus exactly the probes with <span data-tex="r\ge j-i">r\ge j-i</span> are inside. Their count is <em>n − 1 + i − j</em>. Summing cyclically cancels the differences, leaving <em>3(n − 1)</em> probes for every triangle.</p>
+<p>Move each guard slightly toward the center. It now lies strictly inside every triangle formed by the center and two selectors straddling its old position in that row. Choose the moves small enough to preserve all strict exclusions. All required conditions are now finitely many open conditions, so a further small generic perturbation avoids every collinear triple. The site count is <span data-tex="3n+1+3(n-1)+3(2n-2)=12n-8">3n+1+3(n-1)+3(2n-2)=12n-8</span>.</p>
+<h2 id="pairs">3. Exposing every pair</h2>
+<p>Maximize, in order, center inclusion, negative guard count, selector count and negative probe count. This is one linear objective: multiply the four counts with their indicated signs by descending powers of <em>N + 1</em>, from the cube to one. Each priority dominates all later ones.</p>
+<p>With the center and no guards, convexity allows at most one selector per row. Every triple attains three and forces the probes of its triangle. Since all triangles attain the same minimum probe count, the surviving masks are exactly those <em>n³</em> triangle masks. Each is a vertex: a convex combination equal to a binary vector must agree with it in every coordinate.</p>
 <p>Each surviving mask records six labels:</p>
-<p class="display"><span data-tex="i,\ j,\ k,\ j-i,\ k-j,\ i-k.">i, j, k, j − i, k − j, i − k.</span></p>
+<p class="display"><span data-tex="i,\ j,\ k,\ j-i,\ k-j,\ i-k.">i,\ j,\ k,\ j-i,\ k-j,\ i-k.</span></p>
 <p>Each label has an affine encoding with one entry equal to one and the rest zero. Selector rows already have this form. For a probe row prepend zero, append one and take successive differences. The single jump locates the threshold even for a full or empty row.</p>
-<p>Fix two masks. Subtract one for every selected label absent from both in its position. This affine score is at most zero on the face. To tie at zero, a triple must choose each selector from the two given options. If two rows vary, write their paired labels as <i>(a,c)</i> and <i>(b,d)</i>, with <i>a ≠ b</i> and <i>c ≠ d</i>. Mixing the choices fails the difference test because</p>
-<p class="display"><span data-tex="\{c-a,d-b\}\cap\{d-a,c-b\}=\varnothing.">{c − a, d − b} ∩ {d − a, c − b} = ∅.</span></p>
-<p>Thus all varying rows must follow the same mask. Only the two chosen vertices tie, exposing their segment as an edge. The lemma gives <i>n³ − 1</i> maximum gates. For arbitrary sufficiently large <i>N</i>, take <span data-tex="n=\lfloor(N+8)/12\rfloor">n = ⌊(N + 8)/12⌋</span> and pad with sites far outside all triangles in general position, penalized as guards.</p>
-
-<h2>4. Matching upper bound and scope</h2>
+<p>Fix two masks. Subtract one for every selected label absent from both in its position. This affine score is at most zero on the face. To tie at zero, a triple must choose each selector from the two given options. If two rows vary, write their paired labels as <em>(a,c)</em> and <em>(b,d)</em>, with <em>a ≠ b</em> and <em>c ≠ d</em>. Mixing the choices fails the difference test because</p>
+<p class="display"><span data-tex="\{c-a,d-b\}\cap\{d-a,c-b\}=\varnothing.">\{c-a,d-b\}\cap\{d-a,c-b\}=\varnothing.</span></p>
+<p>Thus all varying rows must follow the same mask. Only the two chosen vertices tie, exposing their segment as an edge. The lemma gives <em>n³ − 1</em> maximum gates. For arbitrary sufficiently large <em>N</em>, take <span data-tex="n=\lfloor(N+8)/12\rfloor">n=\lfloor(N+8)/12\rfloor</span> and pad with sites far outside all triangles in general position, penalized as guards.</p>
+<h2 id="matching">4. Matching upper bound and scope</h2>
 <p>Merge coincident weights and choose a horizontal direction giving distinct abscissas. Replace a polygon by the hull of the sites it collects. This preserves the collected set by convexity. A point or segment can be thickened slightly without reaching any excluded site. Removing intermediate collinear vertices leaves rightward lower and upper chains with strictly increasing and decreasing slopes respectively. Conversely any such chains sharing endpoints bound a convex hull: the lower graph is convex below the chord and the upper graph concave above it.</p>
-<p>On each rightward edge <i>ab</i> count sites in <span data-tex="x_a&lt;x_q\le x_b">xₐ &lt; xᵩ ≤ xᵦ</span>. Charge a lower edge the weight on or above it and an upper edge the negative weight strictly above it. At each abscissa these charges leave exactly the weight between the graphs, boundaries included. Add the left endpoint separately. All edge charges are linear leaves.</p>
-<p>For each start, initialize its score to zero and omit unreachable states. Sweep edges in increasing slope for the lower chain. For each reachable tail, offer its current score plus the edge charge to the head, keeping the maximum. Delay all updates of a tied class until its end. By induction the states then maximize over chains using processed classes: a chain using the latest class ends with just one such edge. Reverse the order for the upper chain. Reachability depends only on geometry. Each edge costs at most one maximum per start per sweep. Add the two best scores for each endpoint pair and the start weight, then maximize over pairs, singletons and zero. This uses <span data-tex="O(N^3)">O(N³)</span> maximum gates.</p>
+<p>On each rightward edge <em>ab</em> count sites in <span data-tex="x_a&lt;x_q\le x_b">x_a&lt;x_q\le x_b</span>. Charge a lower edge the weight on or above it and an upper edge the negative weight strictly above it. At each abscissa these charges leave exactly the weight between the graphs, boundaries included. Add the left endpoint separately. All edge charges are linear leaves.</p>
+<p>For each start, initialize its score to zero and omit unreachable states. Sweep edges in increasing slope for the lower chain. For each reachable tail, offer its current score plus the edge charge to the head, keeping the maximum. Delay all updates of a tied class until its end. By induction the states then maximize over chains using processed classes: a chain using the latest class ends with just one such edge. Reverse the order for the upper chain. Reachability depends only on geometry. Each edge costs at most one maximum per start per sweep. Add the two best scores for each endpoint pair and the start weight, then maximize over pairs, singletons and zero. This uses <span data-tex="O(N^3)">O(N^3)</span> maximum gates.</p>
 <p>The lower bound does not cover branching on comparisons, subtracting computed maxima or general running time. The <a href="algorithm.html">matrix product algorithm</a> can use operations outside this circuit model.</p>
-
 <h2>Checks and references</h2>
-<p>AI assisted in developing and checking the proof and drafting this note. Two internal AI reviews addressed the earlier integer-slope argument. The real-slope contact lemma awaits independent review. Internal checks for <span data-tex="2\le n\le13">2 ≤ n ≤ 13</span> tested guard placement, triangle membership and all 5,777,239 mask pairs before generic perturbation. They do not test the circuit lemma.</p>
+<p>AI assisted in developing and checking the proof and drafting this note. Two internal AI reviews addressed the earlier integer-slope argument. The real-slope contact lemma awaits independent review. Internal checks for <span data-tex="2\le n\le13">2\le n\le13</span> tested guard placement, triangle membership and all 5,777,239 mask pairs before generic perturbation. They do not test the circuit lemma.</p>
 <ul>
-<li><a href="https://arxiv.org/pdf/2207.12915">Planar enclosure, Theorem 3.3 and Open Problem 1</a> — the algorithmic setting.</li>
+<li><a href="https://arxiv.org/abs/2207.12915">Planar enclosure, Theorem 3.3 and Open Problem 1</a> — the algorithmic setting.</li>
 <li><a href="https://web.vu.lt/mif/s.jukna/boolean/Gashkov-Sergeev-Sbornik.pdf">Theorem 1(i) and Lemma 2 on sum and union circuits</a> — the integral Sidon bound.</li>
 <li><a href="https://web.vu.lt/mif/s.jukna/boolean/ToCS-2014.pdf">Triangle polynomial, Corollary 18</a> — a cubic bound with quadratic input dimension.</li>
 <li><a href="https://arxiv.org/abs/2402.15315">On Minimal Depth in Neural Networks</a> — depth bounds for polytopes whose vertices are pairwise adjacent.</li>
 </ul>
-</main>
+<section class="entry" id="boundaries"><h2>Proof boundaries</h2><p><a href="#lemma">Assumption</a> · Every gate computes a maximum of affine forms. This lets the draft track a fixed set of coefficient vectors through the circuit.</p><p><a href="../questions.html#branching">How much branching can the circuit argument tolerate?</a></p></section><section class="entry"><h2>Related reading</h2><p>Linked from: <a href="algorithm.html">Signed convex enclosure via max-plus matrix multiplication</a></p><p><a href="../research.html#proof-circuits">Trace the proof dependencies</a></p><p class="label"><a href="../notes.html#topics-computational-geometry">computational geometry</a> · <a href="../notes.html#topics-circuit-complexity">circuit complexity</a> · <a href="../notes.html#topics-lower-bounds">lower bounds</a> · <a href="../notes.html#techniques-max-plus">max plus</a> · <a href="../notes.html#techniques-exposed-faces">exposed faces</a></p></section>
+  </main>
 </body>
 </html>

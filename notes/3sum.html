@@ -4,54 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A 3SUM reduction for signed convex enclosure</title>
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://o4x.github.io/notes/3sum.html">
+  <link rel="icon" href="../favicon.svg?v=0d129f301c4f" type="image/svg+xml">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
-  <script src="../theme.js"></script>
-  <link rel="stylesheet" href="../theme.css">
-  <link rel="stylesheet" href="../katex/katex.min.css">
-  <link rel="stylesheet" href="../notes.css">
-  <script defer src="../katex/katex.min.js"></script>
-  <script defer src="../notes.js"></script>
+  <script src="../theme.js?v=1cbc881b3f73"></script>
+  <link rel="stylesheet" href="../theme.css?v=325128bc7961">
+  <link rel="stylesheet" href="../katex/katex.min.css?v=19095127357e">
+  <script defer src="../katex/katex.min.js?v=e8d885505949"></script>
+  <script defer src="../notes.js?v=85072c183c0e"></script>
+  <link rel="stylesheet" href="../notes.css?v=0ba4705ae69d">
 </head>
 <body>
-<main>
-  <nav><div><a href="../index.html" data-sym="⌂">home</a><a href="../explore.html" data-sym="∇">lab</a></div></nav>
-  <p class="eyebrow">Note 01 · Graduate research</p>
-  <h1>A 3SUM reduction for signed convex enclosure</h1>
-  <p>Can a polygon collect three rewards without paying a penalty? On the construction below, the answer depends on whether three input integers sum to zero.</p>
-
-  <h2>Problem</h2>
-  <p>Given a set of <span data-tex="n\ge 3">n ≥ 3</span> distinct integers, 3SUM asks whether three distinct members sum to zero. In signed convex enclosure, we choose a convex polygon with arbitrary vertices to maximize the sum of the weights of all sites inside or on its boundary.</p>
-
-  <h2>Theorem</h2>
-  <p>In linear arithmetic time we can construct <span data-tex="3n">3n</span> sites with weights <span data-tex="\pm1">±1</span> whose maximum score is <strong>3 if a zero-sum triple exists and 2 otherwise.</strong></p>
-
-  <h2>Construction and intuition</h2>
-  <p>For each integer <i>x</i>, put a reward of +1 at <span data-tex="P_x=(x,x^3)">Pₓ = (x, x³)</span> and a guard of −1 at each of <span data-tex="(x,x^3\pm\tfrac14)">(x, x³ ± ¼)</span>.</p>
-  <p>The cubic turns a zero sum into collinearity [1]. The guards make that alignment matter: once a polygon takes two rewards, it contains their chord. Taking a reward between them but off the chord forces the polygon to take a guard too.</p>
-  <p><a href="../explore.html">Explore the construction</a></p>
-
-  <h2>Proof</h2>
-  <p><strong>Measure the vertical gap.</strong> For <span data-tex="a&lt;c">a &lt; c</span>, the line through the two rewards has height <span data-tex="\ell(x)=a^3+(x-a)(a^2+ac+c^2)">ℓ(x) = a³ + (x − a)(a² + ac + c²)</span> by the difference of cubes. Subtracting and factoring gives</p>
-  <p class="display"><span data-tex="x^3-\ell(x)=(x-a)(x-c)(a+x+c).">x³ − ℓ(x) = (x − a)(x − c)(a + x + c).</span></p>
-  <p>For any other input <i>x</i>, the gap vanishes exactly when <span data-tex="a+x+c=0">a + x + c = 0</span>. Otherwise its absolute value is at least one, since all factors are nonzero integers.</p>
-
-  <p><strong>Bound every polygon.</strong> A polygon taking at most two rewards scores at most two. If it takes <span data-tex="k\ge3">k ≥ 3</span>, let <span data-tex="P_a,P_c">P<sub>a</sub>, P<sub>c</sub></span> be the leftmost and rightmost. For each other collected reward, the point <span data-tex="(x,\ell(x))">(x, ℓ(x))</span> lies on their chord. Convexity puts the entire vertical segment from the reward to this point in the polygon.</p>
-  <p>Unless <span data-tex="x=-a-c">x = −a − c</span>, that segment is at least one unit long and contains the guard a quarter unit toward the chord. Different rewards force different guards because their horizontal coordinates differ. At most one of the <span data-tex="k-2">k − 2</span> intermediate rewards escapes, so the score is at most <span data-tex="k-(k-3)=3">k − (k − 3) = 3</span>. Without a zero-sum triple none escapes, giving at most <span data-tex="k-(k-2)=2">k − (k − 2) = 2</span>.</p>
-
-  <p><strong>Attain both bounds.</strong> Choose the extreme labels of a zero-sum triple as <i>a</i> and <i>c</i> if one exists; otherwise choose any pair in increasing order. Take the parallelogram</p>
-  <p class="display"><span data-tex="a\le x\le c,\qquad |y-\ell(x)|\le\tfrac18.">a ≤ x ≤ c, &nbsp; |y − ℓ(x)| ≤ ⅛.</span></p>
-  <p>It collects exactly the rewards on the chord: three in the first case, two in the second. Their guards are a quarter unit away vertically, and guards of off-line rewards are at least three quarters away. Thus no guard is collected. Each input takes a constant number of arithmetic operations to encode, completing the proof.</p>
-
-  <h2>Scope</h2>
-  <p>The fixed guard spacing relies on integer inputs. For labels of magnitude at most <i>U</i>, scaling both coordinates by four gives integers of <span data-tex="O(\log(U+2))">O(log(U + 2))</span> bits. Linear arithmetic time counts operations, not bit operations.</p>
-  <p><a href="approximation.html">Note 02 · What the gap says about approximation →</a></p>
-
-  <h2>Reference</h2>
-  <p>[1] A. Gajentaan and M. H. Overmars, “On a class of O(n²) problems in computational geometry,” <cite>Computational Geometry</cite> 5(3), 165–185 (1995). Background on geometric reductions from 3SUM.</p>
-  <footer><p>AI drafted this account from graduate research notes and checked the gap identity and guard clearance on small integer examples. These internal checks do not establish independent review or novelty.</p></footer>
-</main>
+  <main>
+    <nav aria-label="Main">
+      <div><a href="../index.html" data-sym="⌂">home</a><a href="../research.html" data-sym="∑">research</a><a href="../questions.html" data-sym="?">questions</a><a href="../notes.html" data-sym="§" aria-current="location">notes</a><a href="../lab.html" data-sym="∇">lab</a><a href="../about.html" data-sym="i">about</a></div>
+      <a class="github-link" href="https://github.com/o4x/o4x.github.io" aria-label="Source on GitHub" title="Source on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+      </a>
+    </nav>
+    <p class="eyebrow">Note 01 · Graduate research · <time datetime="2026-12-17">2026-12-17</time> · <a href="https://github.com/o4x/o4x.github.io/commits/main/notes/3sum.html">Revision history</a></p>
+<h1>A 3SUM reduction for signed convex enclosure</h1>
+<p>Can a polygon collect three rewards without paying a penalty? On the construction below, the answer depends on whether three input integers sum to zero.</p>
+<h2>Problem</h2>
+<p>Given a set of <span data-tex="n\ge 3">n\ge 3</span> distinct integers, 3SUM asks whether three distinct members sum to zero. In signed convex enclosure, we choose a convex polygon with arbitrary vertices to maximize the sum of the weights of all sites inside or on its boundary.</p>
+<h2 id="statement">Theorem</h2>
+<p>In linear arithmetic time we can construct <span data-tex="3n">3n</span> sites with weights <span data-tex="\pm1">\pm1</span> whose maximum score is <strong>3 if a zero-sum triple exists and 2 otherwise.</strong></p>
+<h2>Construction and intuition</h2>
+<p>For each integer <em>x</em>, put a reward of +1 at <span data-tex="P_x=(x,x^3)">P_x=(x,x^3)</span> and a guard of −1 at each of <span data-tex="(x,x^3\pm\tfrac14)">(x,x^3\pm\tfrac14)</span>.</p>
+<p>The cubic turns a zero sum into collinearity [1]. The guards make that alignment matter: once a polygon takes two rewards, it contains their chord. Taking a reward between them but off the chord forces the polygon to take a guard too.</p>
+<p><a href="../explore.html">Explore the construction</a></p>
+<h2 id="gap">Proof</h2>
+<p><strong>Measure the vertical gap.</strong> For <span data-tex="a&lt;c">a&lt;c</span>, the line through the two rewards has height <span data-tex="\ell(x)=a^3+(x-a)(a^2+ac+c^2)">\ell(x)=a^3+(x-a)(a^2+ac+c^2)</span> by the difference of cubes. Subtracting and factoring gives</p>
+<p class="display"><span data-tex="x^3-\ell(x)=(x-a)(x-c)(a+x+c).">x^3-\ell(x)=(x-a)(x-c)(a+x+c).</span></p>
+<p>For any other input <em>x</em>, the gap vanishes exactly when <span data-tex="a+x+c=0">a+x+c=0</span>. Otherwise its absolute value is at least one, since all factors are nonzero integers.</p>
+<p id="upper"><strong>Bound every polygon.</strong> A polygon taking at most two rewards scores at most two. If it takes <span data-tex="k\ge3">k\ge3</span>, let <span data-tex="P_a,P_c">P_a,P_c</span> be the leftmost and rightmost. For each other collected reward, the point <span data-tex="(x,\ell(x))">(x,\ell(x))</span> lies on their chord. Convexity puts the entire vertical segment from the reward to this point in the polygon.</p>
+<p>Unless <span data-tex="x=-a-c">x=-a-c</span>, that segment is at least one unit long and contains the guard a quarter unit toward the chord. Different rewards force different guards because their horizontal coordinates differ. At most one of the <span data-tex="k-2">k-2</span> intermediate rewards escapes, so the score is at most <span data-tex="k-(k-3)=3">k-(k-3)=3</span>. Without a zero-sum triple none escapes, giving at most <span data-tex="k-(k-2)=2">k-(k-2)=2</span>.</p>
+<p id="witness"><strong>Attain both bounds.</strong> Choose the extreme labels of a zero-sum triple as <em>a</em> and <em>c</em> if one exists; otherwise choose any pair in increasing order. Take the parallelogram</p>
+<p class="display"><span data-tex="a\le x\le c,\qquad |y-\ell(x)|\le\tfrac18.">a\le x\le c,\qquad |y-\ell(x)|\le\tfrac18.</span></p>
+<p>It collects exactly the rewards on the chord: three in the first case, two in the second. Their guards are a quarter unit away vertically, and guards of off-line rewards are at least three quarters away. Thus no guard is collected. Each input takes a constant number of arithmetic operations to encode, completing the proof.</p>
+<h2>Scope</h2>
+<p>The fixed guard spacing relies on integer inputs. For labels of magnitude at most <em>U</em>, scaling both coordinates by four gives integers of <span data-tex="O(\log(U+2))">O(\log(U+2))</span> bits. Linear arithmetic time counts operations, not bit operations.</p>
+<p><a href="approximation.html">Note 02 · What the gap says about approximation →</a></p>
+<h2>Reference</h2>
+<p>[1] A. Gajentaan and M. H. Overmars, “On a class of O(n²) problems in computational geometry,” Computational Geometry 5(3), 165–185 (1995). Background on geometric reductions from 3SUM.</p>
+<h2>Attribution</h2>
+<p>AI drafted this account from graduate research notes and checked the gap identity and guard clearance on small integer examples. These internal checks do not establish independent review or novelty.</p>
+<section class="entry" id="boundaries"><h2>Proof boundaries</h2><p><a href="#gap">Assumption</a> · A nonzero integer gap has magnitude at least one. The construction puts guards a quarter unit away.</p><p><a href="../questions.html#guard-clearance">Can the same guards work for arbitrary real labels?</a></p></section><section class="entry"><h2>Related reading</h2><p>Used by: <a href="approximation.html">3SUM hardness of approximating signed convex enclosure</a></p><p><a href="../research.html#proof-3sum">Trace the proof dependencies</a></p><p class="label"><a href="../notes.html#topics-computational-geometry">computational geometry</a> · <a href="../notes.html#topics-fine-grained-complexity">fine grained complexity</a> · <a href="../notes.html#topics-3sum">3sum</a> · <a href="../notes.html#techniques-reductions">reductions</a> · <a href="../notes.html#techniques-collinearity">collinearity</a></p></section>
+  </main>
 </body>
 </html>

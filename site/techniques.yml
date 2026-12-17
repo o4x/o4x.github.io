@@ -1,0 +1,9 @@
+collinearity: Factor the difference between a curve and a chord. On the cubic, the third factor records the sum of the three labels.
+reductions: Translate an instance of one problem into another, then recover the original answer. Count the cost of the translation separately.
+gap-constructions: Force the optimum into two separated ranges. An approximation preserves the decision only if the possible outputs stay disjoint.
+max-plus: Combine compatible pieces by adding their scores, then take the maximum over possible joins. The operation appears in both the circuit and matrix product notes, but the cost models differ.
+exposed-faces: Choose a linear objective that makes a family of candidate masks tie for the maximum. Study which pairs can be isolated by a second objective.
+dynamic-programming: Keep the best chain for a pair of endpoints and a range of slopes. The product and weight-query drafts differ in how they choose the winners.
+sign-inference: Use the answers to a small sample of linear comparisons to determine other signs that every consistent weight vector must share.
+perturbations: Move points at several scales to remove unwanted degeneracies while preserving the score gap the argument needs.
+indistinguishability: Construct alternatives with different correct answers but matching test outcomes. Count how many alternatives a single test can separate from the baseline.

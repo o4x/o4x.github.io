@@ -1,7 +1,3 @@
-for (const el of document.querySelectorAll('[data-tex]')) {
-  window.katex?.render(el.dataset.tex, el, { throwOnError: false });
-}
-
 const svg = document.querySelector('#enclosure svg');
 const layer = svg.querySelector('#points');
 const weight = document.querySelector('#weight');
@@ -13,10 +9,15 @@ const presets = {
   start: [[70, 250, 4], [150, 70, 6], [300, 42, 3], [450, 104, 5], [462, 262, 4], [262, 196, 2],
     [120, 168, 1], [228, 124, -4], [400, 190, -5], [300, 248, -7], [110, 110, -6]],
   trap: [[80, 260, 4], [260, 60, 5], [440, 260, 7], [260, 190, -3]],
+  ties: [[80, 160, 2], [260, 160, -1], [440, 160, 2]],
 };
 let points = [], selected = null;
+const params = new URLSearchParams(location.search);
+const slider = byId('sweep-step');
+let chains, instance;
 
 const sign = w => w > 0 ? `+${w}` : w < 0 ? `−${-w}` : '0';
+const term = w => w < 0 ? `− ${-w}` : `+ ${w}`;
 
 function turn(a, b, c) {
   return (b.x-a.x)*(c.y-a.y) - (b.y-a.y)*(c.x-a.x);
@@ -84,6 +85,12 @@ function ledger({ inside, score }) {
 
 function draw() {
   const { best, naive, rewards } = solve();
+  const encoded = points.map(p => [p.x, p.y, p.w].join(',')).join(';');
+  if (encoded !== instance) {
+    instance = encoded;
+    updateSweep(best.score);
+    experimentLink(byId('point-link'), { points: instance }, 'enclosure');
+  }
   const inside = new Set(best.inside);
   byId('region').setAttribute('d', pathOf(best.hull));
   byId('halo').setAttribute('d', pathOf(best.hull));
@@ -111,6 +118,80 @@ function draw() {
   weight.disabled = remove.disabled = !selected;
   weight.value = selected ? selected.w : 0;
   weightValue.value = selected ? sign(selected.w) : '—';
+}
+
+function updateSweep(optimum) {
+  chains = solveChains(points);
+  const { score, low, high, sites, s, slopes, offers, trace } = chains;
+  const terms = low ? `${sites[s].p.w} ${term(low.score)} ${term(high.score)}` : 'empty';
+  byId('chain-score').textContent = `${terms} = ${score}`;
+  byId('chain-cost').textContent = `${slopes} slope classes · ${offers} extensions`;
+  byId('agreement').textContent = optimum === score
+    ? `Both solvers give ${sign(score)}.`
+    : `Disagreement: subset search gives ${sign(optimum)}.`;
+  slider.max = trace.length;
+  slider.disabled = !trace.length;
+  showStep(trace.length);
+}
+
+function showStep(index) {
+  const { sites, trace, low, high, s, t } = chains;
+  const step = trace[index];
+  const charged = step ? step.edge.charges[step.side] : [];
+  const label = i => String.fromCharCode(65 + i);
+  const xy = i => `${sites[i].p.x} ${sites[i].p.y}`;
+  const paths = [];
+  function line(chain) {
+    if (!chain?.prev) return;
+    const upper = chain.side === 'upper';
+    const vertices = [];
+    for (let node = chain; node; node = node.prev) vertices.push(xy(node.end));
+    paths.push(`<path d="M${vertices.join('L')}" fill="none" stroke="${upper ? 'var(--red)' : 'var(--blue)'}"
+      stroke-width="3" ${upper ? 'stroke-dasharray="7 5"' : ''}/>`);
+  }
+  let description;
+  if (step) {
+    line(step);
+    const { a, b } = step.edge;
+    const charge = step.edge[step.side];
+    const action = step.side === 'lower' ? 'Add' : 'Subtract';
+    const terms = charged.map(k => `${label(k)} (${sign(sites[k].p.w)})`).join(', ');
+    description = `Update ${index + 1}/${trace.length} · ${step.side} chain from ${label(s)}. `
+      + `Extend ${label(a)} → ${label(b)}. ${terms ? action + ' ' + terms : 'No sites charged'}. `
+      + `Chain score: ${step.prev.score} ${term(charge)} = ${step.score}, excluding ${label(s)}.`;
+  } else if (low && s !== t) {
+    line(low);
+    line(high);
+    description = `Result · ${label(s)} → ${label(t)}. Solid blue: lower chain. Dashed red: upper chain. Step back to inspect the updates.`;
+  } else {
+    description = low ? `Result · ${label(s)} alone is optimal.` : 'Result · The empty hull is optimal.';
+  }
+  for (const [i, { p }] of sites.entries()) {
+    const color = p.w < 0 ? 'var(--red)' : p.w > 0 ? 'var(--blue)' : 'var(--muted)';
+    paths.push(`<g transform="translate(${xy(i)})">
+      ${charged.includes(i) ? '<circle r="14" fill="var(--shade)" stroke="var(--blue)" stroke-dasharray="2 3"/>' : ''}
+      ${i === s || i === (step?.end ?? t) ? '<circle r="10" stroke="var(--ink)" fill="none"/>' : ''}
+      <circle r="5" fill="${color}"/><text y="-15" text-anchor="middle" fill="var(--ink)">${label(i)}:${sign(p.w)}</text></g>`);
+  }
+  byId('chain-plot').innerHTML = paths.join('');
+  byId('chain-caption').textContent = description;
+  slider.value = index;
+  slider.setAttribute('aria-valuetext', description);
+  byId('sweep-prev').disabled = index === 0;
+  byId('sweep-end').disabled = byId('sweep-next').disabled = !step;
+  experimentLink(byId('sweep-link'), { points: instance, step: index }, 'sweep');
+}
+
+function sharedPoints(text) {
+  if (!text) return [];
+  if (text.length > MAX * 12) return null;
+  const list = text.split(';').map(row => row.split(',').map(Number));
+  if (list.length > MAX || !/^\d+,\d+,-?\d+(;\d+,\d+,-?\d+)*$/.test(text)) return null;
+  for (const [i, [x, y, w]] of list.entries()) {
+    if (x < 18 || x > W - 18 || y < 30 || y > H - 14 || Math.abs(w) > 9) return null;
+    if (list.slice(0, i).some(([a, b]) => Math.hypot(a-x, b-y) < GAP)) return null;
+  }
+  return list;
 }
 
 function free(x, y, except) {
@@ -220,4 +301,34 @@ for (const button of document.querySelectorAll('[data-preset]')) {
     name === 'random' ? random() : load(presets[name]);
   });
 }
-load(presets.start);
+slider.addEventListener('input', () => showStep(slider.valueAsNumber));
+byId('sweep-prev').onclick = () => showStep(slider.valueAsNumber - 1);
+byId('sweep-next').onclick = () => showStep(slider.valueAsNumber + 1);
+byId('sweep-end').onclick = () => showStep(chains.trace.length);
+
+const switches = byId('model-switches');
+function updateModels() {
+  const active = [...switches.querySelectorAll('input:checked')].map(input => input.value);
+  let changed = 0;
+  for (const field of switches.querySelectorAll('fieldset')) {
+    const enabled = !!field.querySelector('input:checked');
+    changed += Number(enabled);
+    field.querySelector('[data-base]').hidden = enabled;
+    for (const p of field.querySelectorAll('[data-case]')) p.hidden = !active.includes(p.dataset.case);
+  }
+  byId('model-result').textContent = changed
+    ? `${changed} of 3 arguments ${changed === 1 ? 'needs' : 'need'} a new step. This does not refute the original claims.`
+    : 'All three examples use the original restrictions.';
+  experimentLink(byId('model-link'), { allow: active.join(',') }, 'models');
+}
+const allowed = (params.get('allow') || '').split(',');
+for (const input of switches.querySelectorAll('input')) input.checked = allowed.includes(input.value);
+switches.addEventListener('change', updateModels);
+updateModels();
+const shared = params.has('points') ? sharedPoints(params.get('points')) : presets.start;
+if (!shared) byId('load-warning').textContent = 'Invalid point set. Showing the default instance.';
+load(shared || presets.start);
+const requested = Number(params.get('step'));
+if (shared && params.has('step') && Number.isInteger(requested) && requested >= 0 && requested <= chains.trace.length) {
+  showStep(requested);
+}

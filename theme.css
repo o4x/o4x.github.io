@@ -88,6 +88,24 @@ nav a { color:var(--muted); text-decoration:none; }
 nav div { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; }
 nav div a::before { content:attr(data-sym); content:attr(data-sym) / ""; color:var(--blue); margin-right:.4rem; }
 nav a[aria-current] { color:var(--ink); }
+.github-link { display:grid; place-items:center; width:1.75rem; height:1.75rem; }
+.github-link svg { width:.95rem; height:.95rem; }
+.share { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.3rem 1rem; margin:1rem auto; font:var(--small)/1.5 var(--mono); }
+.share .copy-link { background:var(--paper); color:var(--blue); cursor:pointer; padding:.25rem .55rem; min-height:0; font:inherit; border:1px solid var(--rule); border-radius:3px; }
+.share .copy-link:hover { border-color:currentColor; }
+@media (max-width:800px) {
+  nav div a::before { display:none; }
+  nav div { gap:.4rem .8rem; }
+}
+@media (max-width:540px) {
+  nav { flex-wrap:wrap; }
+  nav div { width:100%; justify-content:space-between; }
+  nav .github-link { margin-left:auto; }
+}
+@media (max-width:450px) {
+  nav { display:grid; grid-template-columns:1fr auto; }
+  nav div { display:grid; grid-row:span 2; grid-template-columns:repeat(3,1fr); gap:.6rem; }
+}
 
 figure svg { display:block; width:100%; background:radial-gradient(var(--grid) .8px,transparent 1px) center / 16px 16px; }
 figure svg text { paint-order:stroke; stroke:var(--paper); stroke-width:4; }

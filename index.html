@@ -4,126 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research notebook</title>
-  <meta name="description" content="Research notes, proofs, and interactive examples in algorithms, starting with 3SUM hardness and lower bounds for signed convex enclosure.">
-  <meta name="google-site-verification" content="Oe8g6rq5CxQyuRs-qfBw-0cm1lrBkD8Ct1xjnBykyq4">
   <link rel="canonical" href="https://o4x.github.io/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg?v=0d129f301c4f" type="image/svg+xml">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
-  <script src="theme.js"></script>
-  <link rel="stylesheet" href="theme.css">
-  <link rel="stylesheet" href="katex/katex.min.css">
-  <link rel="stylesheet" href="home.css">
-  <script defer src="katex/katex.min.js"></script>
-  <script defer src="notebook.js"></script>
+  <script src="theme.js?v=1cbc881b3f73"></script>
+  <link rel="stylesheet" href="theme.css?v=325128bc7961">
+  <meta name="google-site-verification" content="Oe8g6rq5CxQyuRs-qfBw-0cm1lrBkD8Ct1xjnBykyq4">
+  <meta name="description" content="Research notes, proofs and interactive examples in algorithms, 3SUM hardness and computational models for signed convex enclosure.">
+  <link rel="stylesheet" href="home.css?v=efe6f8ee3cc8">
 </head>
 <body>
   <main>
-    <nav>
-      <div><a href="index.html" aria-current="page" data-sym="⌂">home</a><a href="explore.html" data-sym="∇">lab</a></div>
+    <nav aria-label="Main">
+      <div><a href="index.html" data-sym="⌂" aria-current="page">home</a><a href="research.html" data-sym="∑">research</a><a href="questions.html" data-sym="?">questions</a><a href="notes.html" data-sym="§">notes</a><a href="lab.html" data-sym="∇">lab</a><a href="about.html" data-sym="i">about</a></div>
       <a class="github-link" href="https://github.com/o4x/o4x.github.io" aria-label="Source on GitHub" title="Source on GitHub">
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
         </svg>
       </a>
     </nav>
+    <h1>Research notebook</h1>
+    <p>I study algorithms and the limits of computational models. What can we prove about a problem once we specify exactly what an algorithm may do?</p>
 
-    <p class="intro">I use this notebook to write up some of my work in algorithms.</p>
-
-    <section id="research" aria-labelledby="research-title">
-      <h2 id="research-title" data-n="1">Results</h2>
-      <h3>Signed convex enclosure</h3>
-      <p>An algorithm that solves <a href="#enclosure">signed convex enclosure</a> exactly, or approximates it within a ratio strictly better than 2/3, also decides integer 3SUM on distinct inputs with only linear arithmetic overhead.</p>
-      <details class="row">
-        <summary><span class="num">1.1</span><span class="name">A 3SUM reduction for signed convex enclosure</span><span class="formula"><span data-tex="\mathrm{OPT}\in\{2,3\}">OPT ∈ {2,3}</span></span></summary>
-        <p><span class="kind">Theorem 1.1.</span> For each of at least three distinct integers <i>x</i>, place a reward of +1 at (x, x³) and a penalty of −1 a quarter unit above and below it. Three rewards are collinear exactly when their labels sum to zero. The optimum is 3 if a zero-sum triple exists and 2 otherwise.</p>
-        <p class="links"><a href="notes/3sum.html">A 3SUM reduction for signed convex enclosure</a><a href="explore.html">lab</a></p>
-      </details>
-      <details class="row">
-        <summary><span class="num">1.2</span><span class="name">3SUM hardness of approximating signed convex enclosure</span><span class="formula"><span data-tex="\rho &gt; 2/3">ρ &gt; 2/3</span></span></summary>
-        <p><span class="kind">Corollary 1.2.</span> On an instance with optimum 3, a feasible solution guaranteeing strictly more than two thirds of the optimum must score more than 2. That is impossible on a no-instance. So such an approximation would also decide 3SUM. This reduction alone gives no quadratic time lower bound.</p>
-        <p class="links"><a href="notes/approximation.html">3SUM hardness of approximating signed convex enclosure</a></p>
-      </details>
+    <section id="research">
+      <h2 data-n="1">Research</h2>
+      <h3><a href="research.html">Signed convex enclosure</a></h3>
+      <p>Draw a convex polygon around as many rewards as possible. Each penalty inside or on the boundary costs you points. How hard is it to find the best polygon?</p>
+      <p class="links" id="drafts"><a href="research.html#models">Explore models and proofs</a><a href="questions.html">Questions and counterexamples</a><a href="notes.html#drafts">Working drafts</a></p>
     </section>
-
-    <section id="drafts" aria-labelledby="drafts-title">
-      <h2 id="drafts-title" data-n="2">Working drafts</h2>
-      <p>These drafts study signed convex enclosure. AI assisted in developing and checking the proofs, which await independent review.</p>
-      <p>Two drafts seek worst-case lower bounds without assuming anything about 3SUM. They restrict what an algorithm <i>A</i> may do: compute with a max-plus circuit, or access the points only through restricted sign tests.</p>
-      <details class="row">
-        <summary><span class="num">2.1</span><span class="name">A max-plus circuit lower bound for signed convex enclosure</span><span class="formula"><span data-tex="\Theta(n^3)\ \text{max gates}">Θ(n³) max gates</span></span></summary>
-        <p><span class="kind">Claim 2.1.</span> <span class="tag">unreviewed</span> Even for a single optimum, the number of binary maximum gates needed in the worst case grows as n³. The circuit may add freely and start from arbitrary real affine functions of the weights. The key is a family of candidate polygons in which every pair of incidence vectors forms an edge of the same exposed face.</p>
-        <p class="links"><a href="notes/circuits.html">A max-plus circuit lower bound for signed convex enclosure</a></p>
-      </details>
-      <details class="row">
-        <summary><span class="num">2.2</span><span class="name">Signed convex enclosure via max-plus matrix multiplication</span><span class="formula"><span data-tex="n^{p+o(1)}\ \text{time}">n<sup>p + o(1)</sup> time</span></span></summary>
-        <p><span class="kind">Claim 2.2.</span> <span class="tag">unreviewed</span> If max-plus matrix multiplication takes this time for 2 &lt; <i>p</i> &lt; 3, the same exponent suffices to find an optimal polygon. The algorithm groups compatible chains by slope. It can use operations outside the circuit model above.</p>
-        <p class="links"><a href="notes/algorithm.html">Signed convex enclosure via max-plus matrix multiplication</a></p>
-      </details>
-      <details class="row">
-        <summary><span class="num">2.3</span><span class="name">Weight query complexity of signed convex enclosure</span><span class="formula"><span data-tex="O(n\log^4 n)\ \text{expected queries}">O(n log⁴ n) expected queries</span></span></summary>
-        <p><span class="kind">Claim 2.3.</span> <span class="tag">unreviewed</span> After O(n² log n) geometric comparisons, the algorithm can recover an optimal hull by asking for the signs of linear combinations of the weights. This counts queries, not the time spent deciding what to ask.</p>
-        <p class="links"><a href="notes/weights.html">Weight query complexity of signed convex enclosure</a></p>
-      </details>
-      <details class="row">
-        <summary><span class="num">2.4</span><span class="name">A geometric query lower bound for signed convex enclosure</span><span class="formula"><span data-tex="\Omega(n^2)\ \text{queries}">Ω(n²) queries</span></span></summary>
-        <p><span class="kind">Claim 2.4.</span> <span class="tag">unreviewed</span> Even distinguishing an optimum of 2 from one of 3 can require quadratically many geometric tests. Here the weights are known, but coordinates are accessible only through polynomial sign tests on up to four points or affine sign tests on all points.</p>
-        <p class="links"><a href="notes/geometry.html">A geometric query lower bound for signed convex enclosure</a></p>
-      </details>
+    <section>
+      <h2 data-n="2">Selected results</h2>
+      <p><a href="notes/3sum.html">A 3SUM reduction.</a> Put integers on a cubic curve. A zero-sum triple becomes three points on a line, raising the optimum from 2 to 3.</p>
+<p><a href="notes/approximation.html">The approximation threshold.</a> Even a feasible solution guaranteed to score strictly more than two thirds of a positive optimum distinguishes these two cases.</p>
     </section>
-
-    <section id="enclosure" aria-labelledby="enclosure-title">
-      <h2 id="enclosure-title" data-n="3">Interactive examples</h2>
-      <h3>Signed convex enclosure demo</h3>
-      <p><span class="kind">Definition 3.1.</span> Choose a convex polygon that maximizes the sum of the weights inside it or on its boundary.</p>
-      <figure>
-        <svg viewBox="0 0 520 320" role="group" aria-label="Weighted points. Blue hatching shows an optimal hull; the dashed outline is the hull of all rewards.">
-          <defs>
-            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <path d="M0 0V6" stroke="var(--blue)" stroke-opacity=".3" stroke-width="1.4"/>
-            </pattern>
-          </defs>
-          <rect id="canvas" width="520" height="320" fill="transparent"/>
-          <path id="naive" fill="none" stroke="var(--guide)" stroke-dasharray="3 4" stroke-linejoin="round"/>
-          <path id="halo" fill="var(--blue)" stroke="var(--blue)" stroke-width="26" stroke-linejoin="round" stroke-linecap="round" opacity=".08"/>
-          <path id="region" fill="url(#hatch)" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-          <g id="points"></g>
-        </svg>
-        <div class="controls">
-          <label for="weight">weight</label>
-          <input id="weight" type="range" min="-9" max="9" value="0" disabled>
-          <output for="weight" id="weight-value">—</output>
-          <button type="button" id="remove" disabled>remove</button>
-        </div>
-        <dl class="ledger" aria-live="polite">
-          <div><dt><svg viewBox="0 0 24 10" aria-hidden="true"><rect x="1" y="1" width="22" height="8" fill="url(#hatch)" stroke="var(--blue)" stroke-width="1.5"/></svg>optimum</dt><dd id="opt"></dd></div>
-          <div><dt><svg viewBox="0 0 24 10" aria-hidden="true"><rect x="1" y="1" width="22" height="8" fill="none" stroke="var(--guide)" stroke-dasharray="3 3" stroke-width="1.5"/></svg>all rewards</dt><dd id="naive-score"></dd></div>
-          <div><dt>search</dt><dd id="search"></dd></div>
-        </dl>
-        <div class="controls presets">
-          <span>instance</span>
-          <button type="button" data-preset="start">reset</button>
-          <button type="button" data-preset="trap">trap</button>
-          <button type="button" data-preset="random">random</button>
-        </div>
-        <figcaption><span class="kind">Figure 1.</span> Drag a point or use the arrow keys; <kbd>+</kbd> and <kbd>−</kbd> change its weight and <kbd>Delete</kbd> removes it. Click empty space to add a reward, shift-click for a penalty. In the trap, drag the penalty onto an edge. What happens exactly on the edge?</figcaption>
-      </figure>
-      <details>
-        <summary>Why is it enough to search subsets of rewards?</summary>
-        <p>Replace any convex polygon by the convex hull of the rewards it contains. That hull lies inside the polygon, so it keeps every reward and can only drop penalties. The score does not decrease. Some optimum is therefore the hull of a set of rewards, and checking all <span data-tex="2^k">2<sup>k</sup></span> subsets of the <i>k</i> rewards finds it. The draft algorithm of Claim 2.2 runs in polynomial time instead.</p>
-        <p>The boundary is closed, so a penalty on an edge still counts. A segment stands for a polygon thin enough to exclude every point off it, and a lone reward for a tiny polygon around it.</p>
-      </details>
+    <section id="enclosure">
+      <h2 data-n="3">Try an experiment</h2>
+      <p><a href="lab.html#enclosure">Move a penalty onto the boundary.</a> Watch the best polygon change as the penalty crosses an edge.</p>
+      <p><a href="lab.html#sweep">Build the optimum one edge at a time.</a> Compare the slope sweep with exhaustive search on the same points.</p>
+      <p><a href="explore.html">Find a zero-sum triple.</a> See why collinearity matters to the reduction.</p>
     </section>
-
-
-
-    <section id="references" aria-labelledby="references-title">
-      <h2 id="references-title">References</h2>
-      <ol class="refs">
-        <li>Abam, Lavasani and Pankratov, <a href="https://arxiv.org/abs/2207.12915"><cite>Maximum Weight Convex Polytope</cite></a>, arXiv:2207.12915.</li>
-      </ol>
-    </section>
+    <p class="links" id="references"><a href="research.html#references">References</a><a href="notes.html">All notes</a></p>
   </main>
 </body>
 </html>

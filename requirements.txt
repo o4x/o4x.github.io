@@ -1,0 +1,4 @@
+beautifulsoup4>=4.12,<5
+markdown-it-py>=4,<5
+mdit-py-plugins>=0.5,<1
+PyYAML>=6,<7
