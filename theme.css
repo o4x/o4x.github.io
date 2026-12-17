@@ -53,6 +53,7 @@ body {
   font-optical-sizing:auto;
   -webkit-text-size-adjust:100%;
 }
+main { max-width:52rem; margin:auto; padding:0 1.5rem 4rem; }
 ::selection { background:var(--select); }
 h1, h2, h3 { font-weight:600; line-height:1.2; letter-spacing:-.01em; text-wrap:balance; }
 p, li { text-wrap:pretty; }
