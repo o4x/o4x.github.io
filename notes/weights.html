@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How many questions about the weights? · Note 05</title>
+  <title>Weight query complexity of signed convex enclosure</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
@@ -18,8 +18,8 @@
 <body>
 <main>
   <nav><div><a href="../index.html" data-sym="⌂">home</a><a href="../explore.html" data-sym="∇">lab</a></div></nav>
-  <p class="eyebrow">Note 05 · Weight queries</p>
-  <h1>How many questions about the weights?</h1>
+  <p class="eyebrow">Note 05 · Unreviewed draft</p>
+  <h1>Weight query complexity of signed convex enclosure</h1>
   <p>Each of <i>n</i> labelled points in the plane has a real weight, possibly negative. Find a convex polygon maximizing the weight inside it or on its boundary. The locations are known. The only way to learn about the weights is to ask whether a specified linear combination is negative, zero or positive.</p>
   <p><strong>Draft theorem.</strong> After <span data-tex="O(n^2\log n)">O(n² log n)</span> geometric comparisons, a Las Vegas algorithm recovers an optimal hull using <span data-tex="O(n\log^4 n)">O(n log⁴ n)</span> expected weight queries. Every coefficient belongs to <span data-tex="\{-2,-1,0,1,2\}">{−2, −1, 0, 1, 2}</span>. The output is a witness; signs alone cannot give its numerical score.</p>
   <p><strong>Idea.</strong> Two partial hulls with different starting points can depend on almost the same weights. Instead of settling each contest separately, collect all comparisons at one level of a balanced tree. Sorting a small sample of these differences can certify signs throughout the batch.</p>

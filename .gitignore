@@ -2,6 +2,8 @@
 !/.gitignore
 !/.nojekyll
 !/favicon.svg
+!/robots.txt
+!/sitemap.xml
 !/*.html
 !/*.js
 !/*.css

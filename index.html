@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reza Dalman — Algorithms &amp; lower bounds</title>
+  <title>Algorithms &amp; Proofs</title>
+  <meta name="description" content="Research notes, proofs, and interactive examples in algorithms, starting with 3SUM hardness and lower bounds for signed convex enclosure.">
+  <link rel="canonical" href="https://o4x.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
@@ -22,64 +24,55 @@
     </nav>
 
     <header class="title">
-      <h1>Hi, I’m Reza Dalman.</h1>
-      <p class="byline">I work on algorithms and on proving their limits.</p>
-      <dl class="roles">
-        <div><dt>As a student,</dt><dd>I have more questions than credits.</dd></div>
-        <div><dt>As an engineer,</dt><dd>I believe every abstraction eventually sends an invoice.</dd></div>
-        <div><dt>As a scientist,</dt><dd>I try to prove that nobody can do better.</dd></div>
-        <div><dt>As an Iranian,</dt><dd>I prefer my proofs constructive, my algorithms efficient, and my government temporary.</dd></div>
-      </dl>
+      <h1>Algorithms &amp; Proofs</h1>
     </header>
 
 
     <section id="research" aria-labelledby="research-title">
-      <h2 id="research-title" data-n="1">Research</h2>
-      <figure class="epigraph">
-        <p class="formula"><span data-tex="\forall A\;\, \forall n\;\, \exists x \in \{0,1\}^n :\; T_A(x) \ge f(n)">∀A ∀n ∃x ∈ {0,1}ⁿ : T<sub>A</sub>(x) ≥ f(n)</span></p>
-        <figcaption>For every algorithm <i>A</i> that solves the problem and every input size <i>n</i>, some input forces at least <i>f</i>(<i>n</i>) steps.</figcaption>
-      </figure>
-      <p>Proving a statement like this for a specific problem is hard. I study it for <a href="#enclosure">signed convex enclosure</a>. In my graduate work, I encoded 3SUM as a problem in signed convex enclosure. Whatever time integer 3SUM requires, finding the optimum, or approximating it within a ratio better than 2/3, requires too, up to linear overhead.</p>
-      <p>Two of the working drafts in §2 seek bounds of this form without assuming anything about 3SUM. They restrict what <i>A</i> may do: compute with a max-plus circuit, or access the points only through restricted sign tests.</p>
+      <h2 id="research-title" data-n="1">Results</h2>
+      <h3>Signed convex enclosure</h3>
+      <p>An algorithm that solves <a href="#enclosure">signed convex enclosure</a> exactly, or approximates it within a ratio strictly better than 2/3, also decides integer 3SUM on distinct inputs with only linear arithmetic overhead.</p>
       <details class="row">
-        <summary><span class="num">1.1</span><span class="name">From 3SUM to a convex polygon</span><span class="formula"><span data-tex="\mathrm{OPT}\in\{2,3\}">OPT ∈ {2,3}</span></span></summary>
+        <summary><span class="num">1.1</span><span class="name">A 3SUM reduction for signed convex enclosure</span><span class="formula"><span data-tex="\mathrm{OPT}\in\{2,3\}">OPT ∈ {2,3}</span></span></summary>
         <p><span class="kind">Theorem 1.1.</span> For each of at least three distinct integers <i>x</i>, place a reward of +1 at (x, x³) and a penalty of −1 a quarter unit above and below it. Three rewards are collinear exactly when their labels sum to zero. The optimum is 3 if a zero-sum triple exists and 2 otherwise.</p>
-        <p class="links"><a href="notes/3sum.html">notes/3sum</a><a href="explore.html">lab</a></p>
+        <p class="links"><a href="notes/3sum.html">A 3SUM reduction for signed convex enclosure</a><a href="explore.html">lab</a></p>
       </details>
       <details class="row">
-        <summary><span class="num">1.2</span><span class="name">What the gap says about approximation</span><span class="formula"><span data-tex="\rho &gt; 2/3">ρ &gt; 2/3</span></span></summary>
+        <summary><span class="num">1.2</span><span class="name">3SUM hardness of approximating signed convex enclosure</span><span class="formula"><span data-tex="\rho &gt; 2/3">ρ &gt; 2/3</span></span></summary>
         <p><span class="kind">Corollary 1.2.</span> On an instance with optimum 3, a feasible solution guaranteeing strictly more than two thirds of the optimum must score more than 2. That is impossible on a no-instance. So such an approximation would also decide 3SUM. This reduction alone gives no quadratic time lower bound.</p>
-        <p class="links"><a href="notes/approximation.html">notes/approximation</a></p>
+        <p class="links"><a href="notes/approximation.html">3SUM hardness of approximating signed convex enclosure</a></p>
       </details>
     </section>
 
     <section id="drafts" aria-labelledby="drafts-title">
       <h2 id="drafts-title" data-n="2">Working drafts</h2>
-      <p>These drafts explore the same problem with AI assistance in developing and checking proofs. They await independent review.</p>
+      <p>These drafts study signed convex enclosure. AI assisted in developing and checking the proofs, which await independent review.</p>
+      <p>Two drafts seek worst-case lower bounds without assuming anything about 3SUM. They restrict what an algorithm <i>A</i> may do: compute with a max-plus circuit, or access the points only through restricted sign tests.</p>
       <details class="row">
-        <summary><span class="num">2.1</span><span class="name">A tight bound for max-plus circuits</span><span class="formula"><span data-tex="\Theta(n^3)\ \text{max gates}">Θ(n³) max gates</span></span></summary>
+        <summary><span class="num">2.1</span><span class="name">A max-plus circuit lower bound for signed convex enclosure</span><span class="formula"><span data-tex="\Theta(n^3)\ \text{max gates}">Θ(n³) max gates</span></span></summary>
         <p><span class="kind">Claim 2.1.</span> <span class="tag">unreviewed</span> Even for a single optimum, the number of binary maximum gates needed in the worst case grows as n³. The circuit may add freely and start from arbitrary real affine functions of the weights. The key is a family of candidate polygons in which every pair of incidence vectors forms an edge of the same exposed face.</p>
-        <p class="links"><a href="notes/circuits.html">notes/circuits</a></p>
+        <p class="links"><a href="notes/circuits.html">A max-plus circuit lower bound for signed convex enclosure</a></p>
       </details>
       <details class="row">
-        <summary><span class="num">2.2</span><span class="name">Matching the max-plus matrix product exponent</span><span class="formula"><span data-tex="n^{p+o(1)}\ \text{time}">n<sup>p + o(1)</sup> time</span></span></summary>
+        <summary><span class="num">2.2</span><span class="name">Signed convex enclosure via max-plus matrix multiplication</span><span class="formula"><span data-tex="n^{p+o(1)}\ \text{time}">n<sup>p + o(1)</sup> time</span></span></summary>
         <p><span class="kind">Claim 2.2.</span> <span class="tag">unreviewed</span> If max-plus matrix multiplication takes this time for 2 &lt; <i>p</i> &lt; 3, the same exponent suffices to find an optimal polygon. The algorithm groups compatible chains by slope. It can use operations outside the circuit model above.</p>
-        <p class="links"><a href="notes/algorithm.html">notes/algorithm</a></p>
+        <p class="links"><a href="notes/algorithm.html">Signed convex enclosure via max-plus matrix multiplication</a></p>
       </details>
       <details class="row">
-        <summary><span class="num">2.3</span><span class="name">How many questions about the weights?</span><span class="formula"><span data-tex="O(n\log^4 n)\ \text{expected queries}">O(n log⁴ n) expected queries</span></span></summary>
+        <summary><span class="num">2.3</span><span class="name">Weight query complexity of signed convex enclosure</span><span class="formula"><span data-tex="O(n\log^4 n)\ \text{expected queries}">O(n log⁴ n) expected queries</span></span></summary>
         <p><span class="kind">Claim 2.3.</span> <span class="tag">unreviewed</span> After O(n² log n) geometric comparisons, the algorithm can recover an optimal hull by asking for the signs of linear combinations of the weights. This counts queries, not the time spent deciding what to ask.</p>
-        <p class="links"><a href="notes/weights.html">notes/weights</a></p>
+        <p class="links"><a href="notes/weights.html">Weight query complexity of signed convex enclosure</a></p>
       </details>
       <details class="row">
-        <summary><span class="num">2.4</span><span class="name">Extending the lower bound to four-point tests</span><span class="formula"><span data-tex="\Omega(n^2)\ \text{queries}">Ω(n²) queries</span></span></summary>
+        <summary><span class="num">2.4</span><span class="name">A geometric query lower bound for signed convex enclosure</span><span class="formula"><span data-tex="\Omega(n^2)\ \text{queries}">Ω(n²) queries</span></span></summary>
         <p><span class="kind">Claim 2.4.</span> <span class="tag">unreviewed</span> Even distinguishing an optimum of 2 from one of 3 can require quadratically many geometric tests. Here the weights are known, but coordinates are accessible only through polynomial sign tests on up to four points or affine sign tests on all points.</p>
-        <p class="links"><a href="notes/geometry.html">notes/geometry</a></p>
+        <p class="links"><a href="notes/geometry.html">A geometric query lower bound for signed convex enclosure</a></p>
       </details>
     </section>
 
     <section id="enclosure" aria-labelledby="enclosure-title">
-      <h2 id="enclosure-title" data-n="3">Signed convex enclosure</h2>
+      <h2 id="enclosure-title" data-n="3">Interactive examples</h2>
+      <h3>Signed convex enclosure demo</h3>
       <p><span class="kind">Definition 3.1.</span> Choose a convex polygon that maximizes the sum of the weights inside it or on its boundary.</p>
       <figure>
         <svg viewBox="0 0 520 320" role="group" aria-label="Weighted points. Blue hatching shows an optimal hull; the dashed outline is the hull of all rewards.">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matching the max-plus matrix product exponent · Note 04</title>
+<title>Signed convex enclosure via max-plus matrix multiplication</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
@@ -18,8 +18,8 @@
 <body>
 <main>
 <nav><div><a href="../index.html" data-sym="⌂">home</a><a href="../explore.html" data-sym="∇">lab</a></div></nav>
-  <p class="eyebrow">Note 04 · Algorithms</p>
-<h1>Matching the max-plus matrix product exponent</h1>
+  <p class="eyebrow">Note 04 · Unreviewed draft</p>
+<h1>Signed convex enclosure via max-plus matrix multiplication</h1>
 <p>Given <i>n</i> planar points with signed weights, find a convex polygon maximizing the weight inside or on its boundary. There is no limit on the number of sides. A negative point on an edge counts, even when it is not a vertex.</p>
 <p>The basic operation is to join a chain ending at <i>a</i> to one starting there. Maximizing over the join point looks like a max-plus matrix product:</p>
 <p class="display"><span data-display data-tex="(A\star B)[s,t]=\max_a\{A[s,a]+B[a,t]\}.">(A ⋆ B)[s,t] = max over a of A[s,a] + B[a,t].</span></p>
