@@ -12,7 +12,7 @@ from validate import validate
 root = Path(__file__).resolve().parent
 site = root / "site"
 layout = Template((site / "page.tpl").read_text())
-base = "https://o4x.github.io/"
+base = "https://rezadalman.github.io/"
 author = "Reza Dalman"
 menu = {"index": ("home", "⌂"), "research": ("research", "∑"),
         "notes": ("notes", "§"), "lab": ("lab", "∇"), "checks": ("checks", "✓"), "about": ("about", "i")}

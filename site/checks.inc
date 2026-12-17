@@ -10,7 +10,7 @@
     </section>
     <section id="replay">
       <h2 data-n="2">Run an experiment</h2>
-      <p>Run the commands from the <a href="https://github.com/o4x/o4x.github.io">repository root</a> with Lean 4.37.1 and Python 3.11 or later. Both Python programs use only the standard library.</p>
+      <p>Run the commands from the <a href="https://github.com/rezadalman/rezadalman.github.io">repository root</a> with Lean 4.37.1 and Python 3.11 or later. Both Python programs use only the standard library.</p>
       <h3>Exhaustive search on a small grid</h3>
       <p>For each set of at least three labels from −4 through 4, compare the best reward hull against direct triple enumeration. This separate <a href="verification/gadget.py">public check</a> covers 466 sets: 282 yes and 184 no.</p>
       <pre>python3 -I verification/gadget.py</pre>

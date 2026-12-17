@@ -8,7 +8,7 @@ async function checkNotebook(page, base) {
   const original = page.viewportSize();
   try {
     const sitemap = await (await page.request.get(base + 'sitemap.xml')).text();
-    const paths = [...sitemap.matchAll(/<loc>https:\/\/o4x.github.io\/(.*?)<\/loc>/g)].map(m => m[1]);
+    const paths = [...sitemap.matchAll(/<loc>https:\/\/rezadalman\.github\.io\/(.*?)<\/loc>/g)].map(m => m[1]);
     expect(paths.includes('checks.html') && !paths.includes('questions.html'), 'unexpected sitemap');
     for (const path of paths) {
       await page.goto(base + path + '?verify=' + Date.now());

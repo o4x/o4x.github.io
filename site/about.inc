@@ -15,5 +15,5 @@
       <p>Results here describe graduate research. Working drafts are provisional arguments awaiting independent review. Neither label establishes novelty or publication.</p>
       <h3>Checks and revisions</h3>
       <p>Individual notes describe the role of AI assistance and what was checked. Testing a construction on small inputs can reveal a counterexample, but it cannot certify a proof for all inputs. Each note links to its revision history.</p>
-      <p class="links"><a href="https://github.com/o4x/o4x.github.io">Source on GitHub</a></p>
+      <p class="links"><a href="https://github.com/rezadalman/rezadalman.github.io">Source on GitHub</a></p>
     </section>
