@@ -1,5 +1,9 @@
 
 h1 { margin:2.5rem 0 .75rem; font-size:clamp(2rem,5vw,2.6rem); }
+#lean pre, #replay pre { overflow-x:auto; padding:.75rem; background:var(--surface); font:var(--small)/1.6 var(--mono); }
+#runs article { border-top:1px solid var(--rule); padding-block:.8rem; }
+#runs article:target { border-color:var(--blue); }
+#runs article :is(h3,p) { margin:.45rem 0; }
 h1 + p:not(.byline), .byline + p { max-width:65ch; margin:0; color:var(--muted); }
 #contact { margin-top:2rem; }
 #contact address { font:var(--small)/1.6 var(--mono); }
@@ -32,14 +36,6 @@ h1 + p:not(.byline), .byline + p { max-width:65ch; margin:0; color:var(--muted);
 .graph details { margin:0; flex:1; min-width:0; max-width:calc(50% - .5rem); overflow-wrap:anywhere; }
 .graph details:target { outline:2px solid var(--blue); outline-offset:3px; }
 #directory { margin-top:2rem; }
-#directory ul, .question ul { margin:.5rem 0 1rem; padding-left:1.25rem; }
-#directory li, .question li { margin:.35rem 0; }
-.question { margin-top:3rem; padding:1.25rem 0 0; border-top:1px solid var(--rule); }
-.question:target { border-color:var(--blue); }
-.question h2 a { color:inherit; text-decoration:none; }
-.question h2 a:hover { color:var(--blue); }
-.question h3 { font-size:1.05rem; }
-.question > .label:first-child { margin:0 0 .75rem; }
 .experiment { margin:1.5rem auto; max-width:34rem; background:var(--surface); padding:1rem; border-radius:4px; }
 .experiment svg { display:block; width:100%; font:14px var(--mono); }
 .experiment .sites path { stroke:var(--red); stroke-width:3; }
@@ -166,7 +162,7 @@ details p { font-size:1rem; }
 
 @media (max-width:640px) {
   h1 { margin-top:1.55rem; line-height:1.15; }
-  section, .question { margin-top:2.25rem; }
+  section { margin-top:2.25rem; }
   .links { gap:0 1.1rem; }
   .links a { padding:.6rem 0; }
   .row summary { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.2rem .65rem; }
@@ -197,7 +193,6 @@ details p { font-size:1rem; }
   figure > svg { box-sizing:border-box; }
   .refs li { padding-left:1.8rem; text-indent:-1.8rem; }
   .refs li::before { width:1.8rem; }
-  .question .links { display:grid; }
 }
 @media (hover:hover) {
   .controls button:hover, #enclosure summary:hover { color:var(--ink); }

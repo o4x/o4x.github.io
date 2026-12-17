@@ -33,6 +33,8 @@ def load_notes():
             raise ValueError(f"{path}: expected YAML front matter")
         front, body = raw[4:].split("\n---\n", 1)
         note = yaml.load(front, Loader=UniqueLoader)
+        if "questions" in note:
+            raise ValueError(f"{path}: keep research questions outside public notes")
         for field in ("id", "title", "project", "type", "summary", "status"):
             if not isinstance(note.get(field), str) or not note[field].strip():
                 raise ValueError(f"{path}: missing or invalid {field}")
@@ -184,7 +186,7 @@ def related_reading(slug, notes, graph):
     return '<section class="entry"><h2>Related reading</h2>' + "".join(links) + "</section>"
 
 
-def notes_index(notes, question_links):
+def notes_index(notes):
     techniques = yaml.load((SITE / "techniques.yml").read_text(), Loader=UniqueLoader)
     sections = []
     for status, anchor, title in [("graduate-research", "research", "Results"), ("unreviewed", "drafts", "Working drafts")]:
@@ -208,14 +210,10 @@ def notes_index(notes, question_links):
         items = []
         for tag, links in sorted(tags.items()):
             description = ""
-            related = ""
-            if field == "techniques":
-                if tag in techniques:
-                    description = f'<p>{escape(techniques[tag])}</p>'
-                if tag in question_links:
-                    related = f'<p>Questions<br>{"<br>".join(question_links[tag])}</p>'
+            if field == "techniques" and tag in techniques:
+                description = f'<p>{escape(techniques[tag])}</p>'
             items.append(f'<details class="row" id="{field}-{tag}"><summary><span class="name">{tag.replace("-", " ")}</span>'
-                         f'<span class="num">{len(links)}</span></summary>{description}<p>{"<br>".join(links)}</p>{related}</details>')
+                         f'<span class="num">{len(links)}</span></summary>{description}<p>{"<br>".join(links)}</p></details>')
         sections.append(f'<section id="{field}"><h2 data-n="{len(sections)+1}">{field.title()}</h2>{"".join(items)}</section>')
     history = sorted(notes.values(), key=lambda n: (n["revised"], n["number"]), reverse=True)
     revisions = "".join(f'<p><time class="label">{n["revised"]}</time> · {note_link(n)}</p>' for n in history)

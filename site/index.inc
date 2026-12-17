@@ -1,12 +1,12 @@
 <h1>My Mathematical Notebook</h1>
     <p class="byline"><a href="about.html" rel="author">$author</a> · <a href="about.html#contact">Contact</a></p>
-    <p>This is my mathematical sketchbook. I use it to share ideas I’m working on, proofs I’ve written, and questions I’m still thinking about.</p>
+    <p>This is my mathematical sketchbook. I use it to share ideas I’m working on and proofs I’ve written.</p>
 
     <section id="research">
       <h2 data-n="1">Research</h2>
       <h3><a href="research.html">Signed convex enclosure</a></h3>
       <p>Draw a convex polygon around as many rewards as possible. Each penalty inside or on the boundary costs you points. How hard is it to find the best polygon?</p>
-      <p class="links" id="drafts"><a href="research.html#models">Explore models and proofs</a><a href="questions.html">Questions and counterexamples</a><a href="notes.html#drafts">Working drafts</a></p>
+      <p class="links" id="drafts"><a href="research.html#models">Explore models and proofs</a><a href="notes.html#drafts">Working drafts</a></p>
     </section>
     <section>
       <h2 data-n="2">Selected results</h2>

@@ -1,0 +1,43 @@
+name: Verify notebook
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m pip install -r requirements.txt
+      - run: python3 build.py --check
+      - run: python3 -I verification/gadget.py
+      - run: python3 -I verification/approximation.py
+      - name: Check Lean lemmas
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lean -DwarningAsError=true verification/CubicGap.lean
+      - name: Check Chromium layouts and experiments
+        run: |
+          npm install --no-save playwright@1.58.2
+          npm exec -- playwright install --with-deps chromium
+          python3 -m http.server 8076 --bind 127.0.0.1 &
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const check = require('./verification/browser.js');
+          (async () => {
+            const browser = await chromium.launch();
+            try {
+              console.log(await check(await browser.newPage(), 'http://127.0.0.1:8076/'));
+            } finally {
+              await browser.close();
+            }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          JS

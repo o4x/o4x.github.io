@@ -19,22 +19,6 @@ summary: If max-plus matrix multiplication takes this time for 2 < *p* < 3, the 
   an optimal polygon. The algorithm groups compatible chains by slope. It can use operations outside the circuit
   model above.
 statement: Time $n^{p+o(1)}$ if matrix products take that time for 2 < p < 3.
-questions:
-  - id: boundary-ties
-    title: Can both chains use the same boundary test?
-    kind: counterexample
-    step: chains
-    technique: dynamic-programming
-    assumption: The lower chain counts points on or above its edges. The upper chain subtracts only points strictly above its edges.
-    example: >-
-      Put weights $+2,-1,+2$ at $(0,0),(1,0),(2,0)$. Both chains of the segment
-      follow the same edge. Using the same test twice cancels every contribution
-      except the left endpoint, giving 2. The correct score is 3.
-    conclusion: >-
-      With the asymmetric tests, the right endpoint and the middle penalty each
-      contribute once. This local identity can be checked independently of the
-      draft’s running-time claim.
-    related: [query-cost, guard-clearance]
 proof:
   edges:
   - chains:split

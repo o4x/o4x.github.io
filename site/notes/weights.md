@@ -20,36 +20,6 @@ summary: After O(n² log n) geometric comparisons, the algorithm can recover an 
 statement: O(n log⁴ n) expected linear sign queries after O(n² log n) geometric comparisons.
 related:
 - geometry
-questions:
-  - id: query-cost
-    title: How much work goes into choosing the next weight query?
-    kind: research
-    step: batch
-    technique: sign-inference
-    assumption: The query count charges for signs obtained from the unknown weights. Forming a list of candidates costs no queries.
-    example: >-
-      On $y=x^2$, every increasing triple $a<b<c$ has successive slopes
-      $a+b<b+c$. Each triple therefore supplies a legal join at the split
-      separating its slopes. Explicit enumeration visits at least $\binom{n}{3}$ joins.
-    conclusion: >-
-      Can a batch be sampled and its winners certified without listing all those joins?
-      The cubic count applies to explicit enumeration, not to every possible implementation.
-    related: [score-scale]
-  - id: score-scale
-    title: Can weight signs recover the numerical optimum?
-    kind: resolved
-    step: statement
-    technique: sign-inference
-    assumption: Only the signs of homogeneous linear combinations of the weights are available.
-    example: >-
-      One site of weight 1 and the same site of weight 2 give identical signs
-      for every query. Even an adaptive strategy sees the same answers if its random
-      choices are fixed. The optimum values are 1 and 2.
-    conclusion: >-
-      No. Multiplication by any positive scalar preserves all signs and all optimal
-      hulls, but rescales a positive score. The draft asks for a witness, which
-      avoids this obstruction.
-    related: [strict-ratio]
 proof:
   edges:
   - masks:batch

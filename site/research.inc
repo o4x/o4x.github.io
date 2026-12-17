@@ -16,12 +16,6 @@
       <h3>Why the bounds can coexist</h3>
       <p>A circuit counts maximum gates. A matrix product routine may branch or subtract computed values, operations outside that circuit model. And a query bound counts questions, leaving the work of choosing the next question uncharged.</p>
     </section>
-    <section id="questions">
-      <h2 data-n="3">Research questions</h2>
-      $questions
-      <p class="links"><a href="questions.html">Counterexamples and answers</a></p>
-      <p class="label">Questions guiding this notebook; no claim of open status in the literature.</p>
-    </section>
     <section id="references">
       <h2>References</h2>
       $references

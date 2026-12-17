@@ -19,22 +19,6 @@ summary: Even for a single optimum, the number of binary maximum gates needed in
   The circuit may add freely and start from arbitrary real affine functions of the weights. The key is a family
   of candidate polygons in which every pair of incidence vectors forms an edge of the same exposed face.
 statement: Θ(n³) binary maximum gates in the worst case, with affine inputs and free addition.
-questions:
-  - id: branching
-    title: How much branching can the circuit argument tolerate?
-    kind: research
-    step: lemma
-    technique: exposed-faces
-    assumption: Every gate computes a maximum of affine forms. This lets the draft track a fixed set of coefficient vectors through the circuit.
-    example: >-
-      A comparison can return $x$ when $x < 0$ and zero otherwise. The result
-      $\min(x,0)$ is not convex, whereas every maximum of affine forms is convex.
-      So even one branch can produce an intermediate function outside the representation.
-    conclusion: >-
-      Could the argument instead track each branch on its own region and charge for
-      the comparisons? The example breaks the representation, not the claimed bound
-      in its original model.
-    related: [query-cost]
 proof:
   edges:
   - triangles:pairs

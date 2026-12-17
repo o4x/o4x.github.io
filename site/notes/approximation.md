@@ -22,21 +22,6 @@ statement: A feasible ratio ρ > 2/3 suffices to decide the same instances.
 featured: The approximation threshold.
 highlight: Even a feasible solution guaranteed to score strictly more than two thirds of a positive optimum
   distinguishes these two cases.
-questions:
-  - id: strict-ratio
-    title: Does a two-thirds guarantee still decide 3SUM by score?
-    kind: counterexample
-    step: strict
-    technique: gap-constructions
-    assumption: The solver returns a feasible score at least $\rho$ times the optimum. The decision rule accepts scores above 2.
-    example: >-
-      Compare $(-1,0,1)$ with $(0,1,2)$. The optima are 3 and 2 respectively.
-      On either input a thin polygon around the first two rewards scores 2.
-      At $\rho=2/3$ this is a legal answer even on the first input.
-    conclusion: >-
-      Any strictly larger ratio separates these scores. The example rules out this
-      score test at equality; it says nothing about whether an efficient two-thirds
-      approximation exists for arbitrary polygons.
 proof:
   group: Reductions
   name: Approximation

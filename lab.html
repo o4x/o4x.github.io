@@ -15,9 +15,10 @@
   <link rel="stylesheet" href="katex/katex.min.css?v=19095127357e">
   <script defer src="katex/katex.min.js?v=e8d885505949"></script>
   <script defer src="notes.js?v=85072c183c0e"></script>
-  <link rel="stylesheet" href="home.css?v=b9490e722e38">
+  <link rel="stylesheet" href="home.css?v=ef557985d0b1">
   <script defer src="share.js?v=476054235615"></script>
   <script defer src="chains.js?v=d7e4dfc11b05"></script>
+  <script defer src="demos.js?v=91dd1c06a645"></script>
   <script defer src="notebook.js?v=a1b89a8aa3ba"></script>
 </head>
 <body>
@@ -31,7 +32,7 @@
         </svg>
       </button>
       <div id="nav-links">
-        <div><a href="index.html" data-sym="⌂">home</a><a href="research.html" data-sym="∑">research</a><a href="questions.html" data-sym="?">questions</a><a href="notes.html" data-sym="§">notes</a><a href="lab.html" data-sym="∇" aria-current="page">lab</a><a href="about.html" data-sym="i">about</a></div>
+        <div><a href="index.html" data-sym="⌂">home</a><a href="research.html" data-sym="∑">research</a><a href="notes.html" data-sym="§">notes</a><a href="lab.html" data-sym="∇" aria-current="page">lab</a><a href="checks.html" data-sym="✓">checks</a><a href="about.html" data-sym="i">about</a></div>
         <a class="github-link" href="https://github.com/o4x/o4x.github.io" aria-label="Source on GitHub" title="Source on GitHub">
         <svg viewBox="0 0 16 16" aria-hidden="true">
           <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
@@ -118,7 +119,7 @@
         <p>Each rightward edge counts only sites after its start through its end. A lower edge adds weights on or above it. An upper edge subtracts weights strictly above it. Adding the left endpoint once then counts both boundaries correctly. Try the ties preset to see a penalty on a straight segment.</p>
         <p>Work counts reachable extensions across both sweeps and all starts, not elapsed time. This implements the direct sweep, not the conditional faster matrix product algorithm.</p>
       </details>
-      <p class="links"><a href="notes/circuits.html#matching">Sweep argument</a><a href="questions.html#boundary-ties">Why strictness matters</a></p>
+      <p class="links"><a href="notes/circuits.html#matching">Sweep argument</a></p>
     </section>
     <section id="models">
       <h2 data-n="3">Change the computational model</h2>
@@ -138,7 +139,6 @@
           <label><input type="checkbox" value="offset"> Compare a weight with a nonzero constant</label>
           <p data-base>Inputs (1) and (2) give the same answer to every homogeneous sign query. Positive rescaling preserves all answers.</p>
           <p data-case="offset" hidden>Ask whether w − 1.5 is positive. For w = 1 the answer is no; for w = 2 it is yes. This separates these inputs without recovering an arbitrary real weight exactly.</p>
-          <a href="questions.html#score-scale">Scale argument</a>
         </fieldset>
         <fieldset>
           <legend>Geometry queries</legend>
@@ -158,8 +158,48 @@
     </section>
     <section id="assumptions">
       <h2 data-n="5">Test an assumption</h2>
-      <p><a href="questions.html#guard-clearance">Shrink the gap between labels.</a> When does a triangle collect three rewards without a guard?</p>
-      <p><a href="questions.html#strict-ratio">Change the approximation guarantee.</a> Which integer scores still distinguish the two cases?</p>
+      <article id="spacing-example">
+        <h3>Label spacing</h3>
+        <p>Place rewards on the cubic at 0, t and 2t. The chord passes 3t³ above the middle reward. The triangle includes its upper guard when that gap reaches ¼.</p>
+        <div class="experiment" id="clearance-demo" hidden>
+  <div class="demo-control">
+    <label for="spacing">Spacing t</label>
+    <input id="spacing" type="range" min="1" max="8" value="4">
+    <output for="spacing" id="spacing-value"></output>
+  </div>
+  <svg viewBox="0 0 420 268" role="img" aria-label="Reward triangle with vertical guards. Horizontal axis rescaled to fit the three labels.">
+    <polygon fill="var(--shade)" stroke="var(--blue)" stroke-width="1.5"/>
+    <path class="gap" stroke="var(--blue)" stroke-dasharray="3 3"/>
+    <g class="sites" fill="var(--blue)">
+      <g><circle r="5"/><path d="M-8 -37.5h16 M-8 37.5h16"/></g>
+      <g><circle r="5"/><path d="M-8 -37.5h16 M-8 37.5h16"/></g>
+      <g><circle r="5"/><path d="M-8 -37.5h16 M-8 37.5h16"/></g>
+    </g>
+    <g text-anchor="middle" fill="currentColor">
+      <text x="32" y="263">0</text><text x="210" y="263">t</text><text x="388" y="263">2t</text>
+    </g>
+  </svg>
+  <p class="label">Dots: rewards · Dashes: guards · Horizontal axis rescaled</p>
+  <p id="clearance-result" aria-live="polite"></p>
+</div>
+
+      </article>
+      <article id="ratio-example">
+        <h3>Approximation guarantee</h3>
+        <p>At ρ = ⅔, a score of 2 fits both optima. Above ⅔, an optimum of 3 forces an integer score of 3.</p>
+        <div class="experiment" id="ratio-demo" hidden>
+  <div class="demo-control">
+    <label for="ratio">Approximation ratio ρ</label>
+    <input id="ratio" type="range" min="150" max="300" value="200">
+    <output for="ratio" id="ratio-value"></output>
+  </div>
+  <p class="label">Integer scores allowed by the guarantee</p>
+  <div class="score-set"><span>Yes · OPT = 3</span><span>1</span><span>2</span><span>3</span></div>
+  <div class="score-set"><span>No · OPT = 2</span><span>1</span><span>2</span><span>3</span></div>
+  <p id="ratio-result" aria-live="polite"></p>
+</div>
+
+      </article>
     </section>
   </main>
 </body>

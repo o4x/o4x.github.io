@@ -23,23 +23,6 @@ featured: A 3SUM reduction.
 highlight: Put integers on a cubic curve. A zero-sum triple becomes three points on a line, raising the optimum
   from 2 to 3.
 experiment: explore.html
-questions:
-  - id: guard-clearance
-    title: Can the same guards work for arbitrary real labels?
-    kind: counterexample
-    step: gap
-    technique: collinearity
-    assumption: A nonzero integer gap has magnitude at least one. The construction puts guards a quarter unit away.
-    example: >-
-      Take the labels $0,t,2t$ with $t=1/4$. They sum to $3/4$, yet their reward triangle
-      scores 3. At the middle label the chord has height $4t^3$ and the reward has height
-      $t^3$. The gap is only $3/64$. Neither middle guard lies in the triangle, and at
-      the extreme labels the triangle contains just the rewards.
-    conclusion: >-
-      Collinearity still detects a zero sum. It is the fixed clearance that fails.
-      For rational labels, multiplying by a common positive denominator restores integer
-      gaps, but the cost in bits needs a separate analysis.
-    related: [strict-ratio, five-labels]
 proof:
   group: Reductions
   name: Integer 3SUM

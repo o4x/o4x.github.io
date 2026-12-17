@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verification</title>
+  <meta name="author" content="Reza Dalman">
+  <link rel="canonical" href="https://o4x.github.io/checks.html">
+  <link rel="icon" href="favicon.svg?v=0d129f301c4f" type="image/svg+xml">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+  <script src="theme.js?v=c20a4ab04548"></script>
+  <link rel="stylesheet" href="theme.css?v=c712196789cb">
+  <link rel="stylesheet" href="home.css?v=ef557985d0b1">
+</head>
+<body>
+  <main>
+    <nav aria-label="Main">
+      <a class="mobile-home" href="index.html">notebook</a>
+      <button class="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+          <path d="M5 5l14 14M19 5L5 19"/>
+        </svg>
+      </button>
+      <div id="nav-links">
+        <div><a href="index.html" data-sym="⌂">home</a><a href="research.html" data-sym="∑">research</a><a href="notes.html" data-sym="§">notes</a><a href="lab.html" data-sym="∇">lab</a><a href="checks.html" data-sym="✓" aria-current="page">checks</a><a href="about.html" data-sym="i">about</a></div>
+        <a class="github-link" href="https://github.com/o4x/o4x.github.io" aria-label="Source on GitHub" title="Source on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+      </a>
+      </div>
+    </nav>
+    <h1>Verification</h1>
+    <p>One step of the 3SUM reduction has a machine-checked proof. The six notes also have finite tests. These can catch mistakes, but passing them does not establish a theorem or replace independent review.</p>
+    <p class="links"><a href="#lean">Lean proof</a><a href="#replay">Run an experiment</a><a href="#runs">Finite checks</a></p>
+    <section id="lean">
+      <h2 data-n="1">The cubic gap</h2>
+      <p>For distinct integer labels, a third point lies on the line through two others exactly when the three labels sum to zero. Otherwise the vertical gap is at least one. At most one third label lies on the line.</p>
+      <p>Lean checks the endpoint identities, factorization and these consequences for all integer inputs under the stated assumptions. The convexity argument, guard count and attaining polygon remain informal.</p>
+      <p class="links"><a href="notes/3sum.html#gap">Read the step</a><a href="verification/CubicGap.lean">Lean source</a></p>
+      <pre>lean -DwarningAsError=true verification/CubicGap.lean</pre>
+    </section>
+    <section id="replay">
+      <h2 data-n="2">Run an experiment</h2>
+      <p>Run the commands from the <a href="https://github.com/o4x/o4x.github.io">repository root</a> with Lean 4.37.1 and Python 3.11 or later. Both Python programs use only the standard library.</p>
+      <h3>Exhaustive search on a small grid</h3>
+      <p>For each set of at least three labels from −4 through 4, compare the best reward hull against direct triple enumeration. This separate <a href="verification/gadget.py">public check</a> covers 466 sets: 282 yes and 184 no.</p>
+      <pre>python3 -I verification/gadget.py</pre>
+      <h3>Integer score threshold</h3>
+      <p>The <a href="verification/approximation.py">threshold check</a> tests seven possible score pairs. Compare <a href="lab.html?ratio=200#ratio-example">exactly ⅔</a> with <a href="lab.html?ratio=201#ratio-example">201/300</a>.</p>
+      <pre>python3 -I verification/approximation.py</pre>
+      <h3>Two solvers, one input</h3>
+      <p><a href="lab.html?points=80,80,3;440,80,3;260,260,3;260,80,-5&amp;step=0#sweep">Replay a boundary penalty.</a> The exhaustive search and slope sweep both give 6. Move the penalty off the top edge toward the outside and the optimum rises to 9.</p>
+    </section>
+    <section id="runs">
+      <h2 data-n="3">Finite checks by note</h2>
+      <p>These are summaries of local runs. Each <a href="site/checks.json">record</a> identifies the note edition and the run by SHA-256. Only the public checks above can be rerun from this site’s repository.</p>
+      <article id="check-3sum"><h3><a href="notes/3sum.html">A 3SUM reduction for signed convex enclosure</a></h3><p><strong>108 integer instances</strong> · Integer gadget optima and guard counts on finite inputs.</p><p class="label">Edition a917e4093453 · Run a57048059bc7</p></article>
+<article id="check-approximation"><h3><a href="notes/approximation.html">3SUM hardness of approximating signed convex enclosure</a></h3><p><strong>7 score pairs</strong> · Integral score separation for optima two and three, assuming the gap.</p><p class="label">Edition eeb937970c65 · Run d9bb62a05c01</p></article>
+<article id="check-circuits"><h3><a href="notes/circuits.html">A max-plus circuit lower bound for signed convex enclosure</a></h3><p><strong>5,777,239 mask pairs</strong> · Triangle masks and pair isolation before perturbation, not the circuit lemma.</p><p class="label">Edition 5c90b061baec · Run cef470c44ff4</p></article>
+<article id="check-algorithm"><h3><a href="notes/algorithm.html">Signed convex enclosure via max-plus matrix multiplication</a></h3><p><strong>410 join inputs</strong> · Finite chain joins and witness scores, not the product exponent.</p><p class="label">Edition 8b3de7d2a3ef · Run 0053275f9861</p></article>
+<article id="check-weights"><h3><a href="notes/weights.html">Weight query complexity of signed convex enclosure</a></h3><p><strong>250 weight instances</strong> · Direct batches and inference identities, not the full randomized procedure.</p><p class="label">Edition 7e8b9a02e121 · Run 433ac90f744d</p></article>
+<article id="check-geometry"><h3><a href="notes/geometry.html">A geometric query lower bound for signed convex enclosure</a></h3><p><strong>29,925 four-label comparisons</strong> · Sample predicates, boxes and collisions, not arbitrary polynomial queries.</p><p class="label">Edition a14f024a2af3 · Run d8cd8383b804</p></article>
+    </section>
+  </main>
+</body>
+</html>

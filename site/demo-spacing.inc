@@ -1,6 +1,6 @@
 <div class="experiment" id="clearance-demo" hidden>
   <div class="demo-control">
-    <label for="spacing">Label spacing t</label>
+    <label for="spacing">Spacing t</label>
     <input id="spacing" type="range" min="1" max="8" value="4">
     <output for="spacing" id="spacing-value"></output>
   </div>

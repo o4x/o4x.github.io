@@ -1,0 +1,38 @@
+{
+  "3sum": {
+    "edition": "a917e4093453e82778f2feb2e6091f74415f1a8d776394f4f25028e3b13d604b",
+    "run": "a57048059bc7ff88ad28460186f32ccb73c7e8e90dad7e9bdc353dd6278f2884",
+    "sample": "108 integer instances",
+    "scope": "Integer gadget optima and guard counts on finite inputs."
+  },
+  "algorithm": {
+    "edition": "8b3de7d2a3ef8cc7d9b6efaf9ee8b06f3e2403a225fcfd62a1f9388183ea33cc",
+    "run": "0053275f9861518c97ac28bc9f405e30521e0b2417bba0a5119e22a29ec46706",
+    "sample": "410 join inputs",
+    "scope": "Finite chain joins and witness scores, not the product exponent."
+  },
+  "approximation": {
+    "edition": "eeb937970c6585a8aa2bd2f8cf456e149f0abe3d628d70e2a46e647da9cf0ae2",
+    "run": "d9bb62a05c016ed48302745def390f029072f50afd382a6ca7f3c99e209a923e",
+    "sample": "7 score pairs",
+    "scope": "Integral score separation for optima two and three, assuming the gap."
+  },
+  "circuits": {
+    "edition": "5c90b061baec348ade0fae7320e8a13aa19874630296d7eaf3639056bc556cb9",
+    "run": "cef470c44ff41a91b7ac4b9808f7e839149cb21cd81d3d919594cb39813347ca",
+    "sample": "5,777,239 mask pairs",
+    "scope": "Triangle masks and pair isolation before perturbation, not the circuit lemma."
+  },
+  "geometry": {
+    "edition": "a14f024a2af3c6e0a1d469b695d5de6ae7a0d3b67895dfc2bc5a2de66e25c166",
+    "run": "d8cd8383b8044c3796cd56b0387919e263e4630d8a0c61daa60c4a0cc9ca78d9",
+    "sample": "29,925 four-label comparisons",
+    "scope": "Sample predicates, boxes and collisions, not arbitrary polynomial queries."
+  },
+  "weights": {
+    "edition": "7e8b9a02e121d708a1a3e865f4238f603d8169fd7ce60fd6935aa3ec60fa413a",
+    "run": "433ac90f744dbd4eaee42e22bb2e6a72a2b65e40e80d88656ecdc6bb88500f05",
+    "sample": "250 weight instances",
+    "scope": "Direct batches and inference identities, not the full randomized procedure."
+  }
+}

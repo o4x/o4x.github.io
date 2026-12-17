@@ -20,22 +20,6 @@ summary: Even distinguishing an optimum of 2 from one of 3 can require quadratic
   points or affine sign tests on all points.
 statement: Ω(n²) tests with known weights and access through polynomial signs on at most four points or affine
   signs on all points.
-questions:
-  - id: five-labels
-    title: Can the local polynomial argument handle five labels?
-    kind: research
-    step: local
-    technique: perturbations
-    assumption: The draft uses four labels both to limit how many triples a test covers and to move four points in general position through a neighborhood by projective transformations.
-    example: >-
-      The five labels $-2,-1,0,1,2$ contain two zero-sum triples,
-      $(-2,0,2)$ and $(-1,0,1)$. Also, fixing the images of four points
-      in general position determines a projectivity, leaving no freedom to move
-      a fifth point independently.
-    conclusion: >-
-      Two covered triples alone would change only a constant in the count.
-      What could replace the neighborhood argument for a fifth point?
-      The example does not give a faster algorithm.
 proof:
   group: Queries
   name: Geometry queries

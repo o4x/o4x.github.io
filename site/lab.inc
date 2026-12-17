@@ -77,7 +77,7 @@
         <p>Each rightward edge counts only sites after its start through its end. A lower edge adds weights on or above it. An upper edge subtracts weights strictly above it. Adding the left endpoint once then counts both boundaries correctly. Try the ties preset to see a penalty on a straight segment.</p>
         <p>Work counts reachable extensions across both sweeps and all starts, not elapsed time. This implements the direct sweep, not the conditional faster matrix product algorithm.</p>
       </details>
-      <p class="links"><a href="notes/circuits.html#matching">Sweep argument</a><a href="questions.html#boundary-ties">Why strictness matters</a></p>
+      <p class="links"><a href="notes/circuits.html#matching">Sweep argument</a></p>
     </section>
     <section id="models">
       <h2 data-n="3">Change the computational model</h2>
@@ -97,7 +97,6 @@
           <label><input type="checkbox" value="offset"> Compare a weight with a nonzero constant</label>
           <p data-base>Inputs (1) and (2) give the same answer to every homogeneous sign query. Positive rescaling preserves all answers.</p>
           <p data-case="offset" hidden>Ask whether w − 1.5 is positive. For w = 1 the answer is no; for w = 2 it is yes. This separates these inputs without recovering an arbitrary real weight exactly.</p>
-          <a href="questions.html#score-scale">Scale argument</a>
         </fieldset>
         <fieldset>
           <legend>Geometry queries</legend>
@@ -117,6 +116,14 @@
     </section>
     <section id="assumptions">
       <h2 data-n="5">Test an assumption</h2>
-      <p><a href="questions.html#guard-clearance">Shrink the gap between labels.</a> When does a triangle collect three rewards without a guard?</p>
-      <p><a href="questions.html#strict-ratio">Change the approximation guarantee.</a> Which integer scores still distinguish the two cases?</p>
+      <article id="spacing-example">
+        <h3>Label spacing</h3>
+        <p>Place rewards on the cubic at 0, t and 2t. The chord passes 3t³ above the middle reward. The triangle includes its upper guard when that gap reaches ¼.</p>
+        $spacing
+      </article>
+      <article id="ratio-example">
+        <h3>Approximation guarantee</h3>
+        <p>At ρ = ⅔, a score of 2 fits both optima. Above ⅔, an optimum of 3 forces an integer score of 3.</p>
+        $ratio
+      </article>
     </section>

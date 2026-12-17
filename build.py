@@ -2,7 +2,7 @@ from pathlib import Path
 from html import escape
 from hashlib import sha256
 import argparse
-import questions
+import json
 import re
 from string import Template
 from publishing import (STATUS, dependencies, load_notes, note_page, notes_index,
@@ -15,14 +15,12 @@ layout = Template((site / "page.tpl").read_text())
 base = "https://o4x.github.io/"
 author = "Reza Dalman"
 menu = {"index": ("home", "⌂"), "research": ("research", "∑"),
-        "questions": ("questions", "?"),
-        "notes": ("notes", "§"), "lab": ("lab", "∇"), "about": ("about", "i")}
+        "notes": ("notes", "§"), "lab": ("lab", "∇"), "checks": ("checks", "✓"), "about": ("about", "i")}
 parser = argparse.ArgumentParser()
 parser.add_argument("--check", action="store_true", help="Validate and compare output without writing")
 args = parser.parse_args()
 notes = load_notes()
 graph = dependencies(notes)
-entries = questions.collect(notes)
 bodies = {page: (site / f"{page}.inc").read_text().strip() for page in [*menu, "explore"]}
 for page in ("index", "about"):
     bodies[page] = bodies[page].replace("$author", escape(author))
@@ -65,20 +63,17 @@ def proof_map():
                     requires = f'<p class="label">Uses: {escape(names)}</p>'
                 cross = f' · <a href="#proof-{source}">Trace prerequisite</a>' if source != slug and source in proofs else ""
                 step_id = f'step-{slug}-{target.replace("#", "-")}'
-                limits = "".join(f'<p>{questions.link(q)}</p>' for q in notes[source].get("questions", [])
-                                 if q["step"] == anchor)
                 nodes.append(f'<details id="{step_id}" data-key="{target}" data-from="{" ".join(parents)}">'
                              f'<summary>{escape(label)}</summary>{requires}<p>{escape(explanation)}</p>'
-                             f'<p class="label"><a href="notes/{source}.html#{anchor}">Read this step</a>{cross}</p>{limits}</details>')
+                             f'<p class="label"><a href="notes/{source}.html#{anchor}">Read this step</a>{cross}</p></details>')
             previous = [step["target"] for step in level]
             rows.append('<div class="level">' + "".join(nodes) + '</div>')
         if edges is not None and connections != set(edges):
             raise ValueError(f"Invalid proof edges in {slug}: {set(edges) - connections}")
-        boundaries = "".join(f'<p>{questions.link(q)}</p>' for q in notes[slug].get("questions", []))
         panels.append(f'<article id="proof-{slug}"><h3>{name} <span class="tag">{status}</span></h3>'
                       f'<p>{escape(model["scope"])}</p><div class="graph">{"".join(rows)}</div>'
                       f'<p class="links"><a href="notes/{slug}.html">Full argument</a>'
-                      f'<a href="#comparison">Compare all bounds</a></p>{boundaries}</article>')
+                      f'<a href="#comparison">Compare all bounds</a></p></article>')
     menu = "".join(f'<div><span class="label">{escape(group)}</span>{"".join(links)}</div>'
                    for group, links in groups.items())
     return f'<div id="proofs"><div class="branches">{menu}</div>{"".join(panels)}</div>'
@@ -86,17 +81,24 @@ def proof_map():
 
 featured = [f'<p><a href="notes/{slug}.html">{escape(n["featured"])}</a> {escape(n["highlight"])}</p>'
             for slug, n in notes.items() if n.get("featured")]
+records = json.loads((site / "checks.json").read_text())
+rows = []
+for slug, note in notes.items():
+    record = records.get(slug)
+    edition = sha256((site / "notes" / f"{slug}.md").read_bytes()).hexdigest()
+    result = "<p>No run recorded for this edition.</p>"
+    if record and record["edition"] == edition:
+        result = (f'<p><strong>{escape(record["sample"])}</strong> · {escape(record["scope"])}</p>'
+                  f'<p class="label">Edition {edition[:12]} · Run {escape(record["run"][:12])}</p>')
+    rows.append(f'<article id="check-{slug}"><h3><a href="notes/{slug}.html">{escape(note["title"])}</a></h3>'
+                f'{result}</article>')
+bodies["checks"] = bodies["checks"].replace("$runs", "\n".join(rows))
 bodies["index"] = bodies["index"].replace("$featured", "\n".join(featured))
-question_links = {}
-for entry in entries.values():
-    question_links.setdefault(entry["technique"], []).append(questions.link(entry))
-bodies["notes"] = bodies["notes"].replace("$notes", notes_index(notes, question_links))
-directory, articles = questions.render(entries, notes, site)
-bodies["questions"] = Template(bodies["questions"]).substitute(directory=directory, articles=articles)
-research_questions = "".join(f'<p id="{q["id"]}">{questions.link(q)}</p>'
-                             for q in entries.values() if q["kind"] == "research")
+bodies["notes"] = bodies["notes"].replace("$notes", notes_index(notes))
+bodies["lab"] = Template(bodies["lab"]).substitute(
+    spacing=(site / "demo-spacing.inc").read_text(), ratio=(site / "demo-ratio.inc").read_text())
 bodies["research"] = Template(bodies["research"]).substitute(
-    proofs=proof_map(), comparison=research_index(notes), references=references(notes), questions=research_questions)
+    proofs=proof_map(), comparison=research_index(notes), references=references(notes))
 
 
 def navigation(page, prefix):
@@ -121,12 +123,11 @@ def header(page, prefix, css):
     lines.append(f'<link rel="stylesheet" href="{css}.css">')
     if page == "research" and proofs:
         lines.append('<script defer src="proofs.js"></script>')
-    if page in ("lab", "questions", "explore"):
+    if page in ("lab", "explore"):
         lines.append('<script defer src="share.js"></script>')
     if page == "lab":
         lines.append('<script defer src="chains.js"></script>')
-    if page == "questions":
-        lines.append('<script defer src="questions.js"></script>')
+        lines.append('<script defer src="demos.js"></script>')
     if page in ("lab", "explore"):
         script = "notebook" if page == "lab" else "explore"
         lines.append(f'<script defer src="{script}.js"></script>')
@@ -148,7 +149,7 @@ for page, body in bodies.items():
     canonical = base if page == "index" else base + page + ".html"
     urls.append(f"  <url><loc>{canonical}</loc></url>")
     if note:
-        body += questions.boundaries(notes[path.stem])
+        body += f'<p><a href="../checks.html#check-{path.stem}">Verification record</a></p>'
         body += related_reading(path.stem, notes, graph)
     html = layout.substitute(title=titles[page], author=escape(author), canonical=canonical, head=header(page, prefix, css), prefix=prefix,
                              links=navigation(page, prefix), github=(site / "github.inc").read_text(), body=body)

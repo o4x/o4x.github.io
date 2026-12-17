@@ -4,7 +4,6 @@
 !/build.py
 !/publishing.py
 !/validate.py
-!/questions.py
 !/requirements.txt
 !/site/
 !/site/*.inc
@@ -15,6 +14,13 @@
 !/site/notes/*.md
 !/verification/
 !/verification/*.py
+!/verification/*.lean
+!/verification/browser.js
+!/lean-toolchain
+!/.github/
+!/.github/workflows/
+!/.github/workflows/verify.yml
+!/site/checks.json
 !/.nojekyll
 !/favicon.svg
 !/robots.txt

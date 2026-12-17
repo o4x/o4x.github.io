@@ -1,6 +1,5 @@
 function bindDemo(id, update) {
   const demo = document.getElementById(id);
-  if (!demo) return;
   const slider = demo.querySelector('input');
   const row = document.createElement('p');
   row.className = 'share';

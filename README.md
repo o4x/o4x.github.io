@@ -25,8 +25,30 @@ The six research editions in `site/notes/` and their bibliography are
 published snapshots. Edit those editions in the research workspace and
 export by note ID. Keep the public checkout independently buildable: the
 generator reads only this repository. Layouts, experiments, technique
-descriptions and rendering belong here. Only explicitly exported standalone
-checks belong in `verification/`.
+descriptions and rendering belong here. `verification/approximation.py` is
+an exported standalone check. The other public checks are maintained here.
+
+## Verification
+
+```sh
+python3 -I verification/gadget.py
+python3 -I verification/approximation.py
+lean -DwarningAsError=true verification/CubicGap.lean
+```
+
+Elan reads the pinned `lean-toolchain`. The Lean proof uses only `Std`.
+The gadget check enumerates reward subsets of size at least two: any smaller
+hull scores at most one, and two adjacent rewards attain at least two.
+Heights are multiplied by four, so all boundary tests use exact integers.
+
+`site/checks.json` records finite runs for particular Markdown editions.
+The dashboard suppresses summaries if the edition hash changes. Run hashes
+identify records; they do not prove that the private checks passed.
+
+`.github/workflows/verify.yml` runs the site build, public checks and
+Playwright on pushes and pull requests. Its Chromium step shows how to run
+`verification/browser.js` locally against the built site. It checks navigation,
+responsive layouts, the score cutoff and replayed slope-sweep instances.
 
 ## Note format
 
@@ -86,31 +108,7 @@ Shared templates live in `site/*.inc` and `site/page.tpl`. `publishing.py`
 handles Markdown, metadata and indexes; `build.py` assembles pages and proof
 graphs; `validate.py` checks local links, anchors, assets and math syntax.
 
-## Link a question to a proof
-
-Add a `questions` list to the note metadata. For example, in the 3SUM note:
-
-```yaml
-questions:
-  - id: rational-scaling
-    title: What does clearing denominators cost?
-    kind: research
-    step: gap
-    technique: collinearity
-    assumption: The reduction counts arithmetic operations.
-    example: Rational labels can have pairwise coprime denominators.
-    conclusion: How many bits does the common denominator require?
-    related: [guard-clearance]
-```
-
-`kind` is `research`, `counterexample`, or `resolved`. Research questions
-describe notebook interests, not claims about the literature. Use a local
-proof target for `step` and a technique from the same note. `related` is
-optional and symmetric; list each pair once. The ID is the permanent fragment
-on `questions.html`, so keep it when recording a resolution. `questions.py`
-generates the directory and cross-links. Optional `site/demo-<id>.inc`
-fragments and `questions.js` supply interactive examples; keep the written
-argument usable on its own. Add technique descriptions to `site/techniques.yml`.
+Keep research questions in the private workspace. All note metadata is public.
 
 ## Lab
 
@@ -124,4 +122,4 @@ sweep, not a subcubic matrix product implementation.
 The share links carry experiment inputs in the URL. `points` is a semicolon-
 separated list of `x,y,weight` triples; `step` selects a zero-based update
 or the result at the trace length. `allow` records model switches. The 3SUM
-page uses `set` and `triple`; question demos use `spacing` and `ratio` ticks.
+page uses `set` and `triple`; Lab demos in `demos.js` use `spacing` and `ratio` ticks.
