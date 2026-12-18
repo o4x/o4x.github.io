@@ -5,7 +5,7 @@ import argparse
 import json
 import re
 from string import Template
-from publishing import (STATUS, dependencies, load_notes, note_page, notes_index,
+from publishing import (REPO, STATUS, dependencies, load_notes, note_page, notes_index,
                         references, related_reading, research_index)
 from validate import validate
 
@@ -83,13 +83,31 @@ featured = [f'<p><a href="notes/{slug}.html">{escape(n["featured"])}</a> {escape
             for slug, n in notes.items() if n.get("featured")]
 records = json.loads((site / "checks.json").read_text())
 rows = []
+archive = ["| Proof | Status | Files |", "|---|---|---|"]
 for slug, note in notes.items():
+    files = {"Source": f"site/notes/{slug}.md"}
+    script = "gadget" if slug == "3sum" else slug
+    checker = f"verification/{script}.py"
+    if (root / checker).is_file():
+        files["Python"] = checker
+    if slug == "3sum":
+        files["Lean"] = "verification/CubicGap.lean"
+    links = " · ".join(f"[{label}]({path})" for label, path in files.items())
+    title = note["title"].replace("|", r"\|")
+    archive.append(f'| [{title}]({base}notes/{slug}.html) | {STATUS[note["status"]]} | {links} |')
+    assets = [f'<a href="{REPO}/blob/main/{path}">{label} {desc}</a>'
+              for label, desc in (("Python", "check"), ("Lean", "proof"))
+              if (path := files.get(label))]
+    bodies[f"notes/{slug}"] += '<p class="links">' + " · ".join(
+        [f'<a href="../checks.html#check-{slug}">Verification record</a>', *assets]) + '</p>'
     record = records.get(slug)
     edition = sha256((site / "notes" / f"{slug}.md").read_bytes()).hexdigest()
     result = "<p>No run recorded for this edition.</p>"
     if record and record["edition"] == edition:
         result = (f'<p><strong>{escape(record["sample"])}</strong> · {escape(record["scope"])}</p>'
                   f'<p class="label">Edition {edition[:12]} · Run {escape(record["run"][:12])}</p>')
+    if "Python" in files:
+        result += f'<p><a href="{checker}">Python source</a></p><pre>python3 -I {checker}</pre>'
     rows.append(f'<article id="check-{slug}"><h3><a href="notes/{slug}.html">{escape(note["title"])}</a></h3>'
                 f'{result}</article>')
 bodies["checks"] = bodies["checks"].replace("$runs", "\n".join(rows))
@@ -149,13 +167,17 @@ for page, body in bodies.items():
     canonical = base if page == "index" else base + page + ".html"
     urls.append(f"  <url><loc>{canonical}</loc></url>")
     if note:
-        body += f'<p><a href="../checks.html#check-{path.stem}">Verification record</a></p>'
         body += related_reading(path.stem, notes, graph)
     html = layout.substitute(title=titles[page], author=escape(author), canonical=canonical, head=header(page, prefix, css), prefix=prefix,
                              links=navigation(page, prefix), github=(site / "github.inc").read_text(), body=body)
     output[f"{page}.html"] = html
 
 validate(output, root, base)
+readme = (root / "README.md").read_text()
+start, end = "<!-- proofs:start -->", "<!-- proofs:end -->"
+if readme.count(start) != 1 or readme.count(end) != 1 or readme.index(start) >= readme.index(end):
+    raise ValueError("Missing or invalid README proof index markers")
+output["README.md"] = "\n".join([readme.split(start)[0] + start, *archive, end + readme.split(end)[1]])
 output["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                          + "\n".join(urls) + "\n</urlset>\n")

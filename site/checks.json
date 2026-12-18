@@ -7,7 +7,7 @@
   },
   "algorithm": {
     "edition": "8b3de7d2a3ef8cc7d9b6efaf9ee8b06f3e2403a225fcfd62a1f9388183ea33cc",
-    "run": "0053275f9861518c97ac28bc9f405e30521e0b2417bba0a5119e22a29ec46706",
+    "run": "aac9b985b5d06384eaf4b25ca37898f1f53a7a180b92b2020b10888afdcbfc26",
     "sample": "410 join inputs",
     "scope": "Finite chain joins and witness scores, not the product exponent."
   },
@@ -31,13 +31,13 @@
   },
   "geometry": {
     "edition": "a14f024a2af3c6e0a1d469b695d5de6ae7a0d3b67895dfc2bc5a2de66e25c166",
-    "run": "d8cd8383b8044c3796cd56b0387919e263e4630d8a0c61daa60c4a0cc9ca78d9",
+    "run": "aa99378de39cff42656b3099f60cb7ed0009d7dc0e39a9439c2d99acef848cc0",
     "sample": "29,925 four-label comparisons",
     "scope": "Sample predicates, boxes and collisions, not arbitrary polynomial queries."
   },
   "weights": {
     "edition": "7e8b9a02e121d708a1a3e865f4238f603d8169fd7ce60fd6935aa3ec60fa413a",
-    "run": "433ac90f744dbd4eaee42e22bb2e6a72a2b65e40e80d88656ecdc6bb88500f05",
+    "run": "082f20ff752c06f7223e4e5976d40065d367797f1383aea8a82e63deb9e8fb7d",
     "sample": "250 weight instances",
     "scope": "Direct batches and inference identities, not the full randomized procedure."
   }

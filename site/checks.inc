@@ -27,6 +27,6 @@
     </section>
     <section id="runs">
       <h2 data-n="3">Finite checks by note</h2>
-      <p>These are summaries of local runs. Each <a href="site/checks.json">record</a> identifies the note edition and the run by SHA-256. Only the public checks above can be rerun from this site’s repository.</p>
+      <p>Each <a href="site/checks.json">record</a> identifies the note edition and the run by SHA-256. Run the linked scripts from the repository root. The public 3SUM script tests a separate set of 466 examples.</p>
       $runs
     </section>

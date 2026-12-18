@@ -12,6 +12,7 @@ import yaml
 
 
 SITE = Path(__file__).resolve().parent / "site"
+REPO = "https://github.com/rezadalman/rezadalman.github.io"
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 STATUS = {"graduate-research": "Graduate research", "unreviewed": "Unreviewed draft"}
 
@@ -130,9 +131,11 @@ def render_body(note):
 
 def note_page(note, author):
     slug = note["id"]
+    source = f"site/notes/{slug}.md"
     return (f'<p class="eyebrow">Note {note["number"]:02d} · {STATUS[note["status"]]} · '
             f'<time datetime="{note["revised"]}">{note["revised"]}</time> · '
-            f'<a href="https://github.com/rezadalman/rezadalman.github.io/commits/main/notes/{slug}.html">Revision history</a></p>\n'
+            f'<a href="{REPO}/blob/main/{source}">Proof source</a> · '
+            f'<a href="{REPO}/commits/main/{source}">Revision history</a></p>\n'
             f'<h1>{escape(note["title"])}</h1>\n'
             f'<p class="byline"><a href="../about.html" rel="author">{escape(author)}</a> · '
             f'<a href="../about.html#contact">Contact</a></p>\n{render_body(note)}')

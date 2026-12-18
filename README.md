@@ -1,4 +1,27 @@
-# Research notebook
+# Research notebook and proof archive
+
+[Read the notebook](https://rezadalman.github.io/) · [Proof dependencies](https://rezadalman.github.io/research.html#models) · [Verification scope](https://rezadalman.github.io/checks.html) · [CI runs](https://github.com/rezadalman/rezadalman.github.io/actions/workflows/verify.yml)
+
+Open a title for the typeset argument or **Source** for the editable Markdown.
+Python checks test finite examples. A Lean link identifies a machine-checked
+statement; see [Verification](#verification) for its scope. Research status
+does not imply peer review.
+
+<!-- proofs:start -->
+| Proof | Status | Files |
+|---|---|---|
+| [A 3SUM reduction for signed convex enclosure](https://rezadalman.github.io/notes/3sum.html) | Graduate research | [Source](site/notes/3sum.md) · [Python](verification/gadget.py) · [Lean](verification/CubicGap.lean) |
+| [3SUM hardness of approximating signed convex enclosure](https://rezadalman.github.io/notes/approximation.html) | Graduate research | [Source](site/notes/approximation.md) · [Python](verification/approximation.py) |
+| [A max-plus circuit lower bound for signed convex enclosure](https://rezadalman.github.io/notes/circuits.html) | Unreviewed draft | [Source](site/notes/circuits.md) · [Python](verification/circuits.py) |
+| [Signed convex enclosure via max-plus matrix multiplication](https://rezadalman.github.io/notes/algorithm.html) | Unreviewed draft | [Source](site/notes/algorithm.md) · [Python](verification/algorithm.py) |
+| [Weight query complexity of signed convex enclosure](https://rezadalman.github.io/notes/weights.html) | Unreviewed draft | [Source](site/notes/weights.md) · [Python](verification/weights.py) |
+| [A geometric query lower bound for signed convex enclosure](https://rezadalman.github.io/notes/geometry.html) | Unreviewed draft | [Source](site/notes/geometry.md) · [Python](verification/geometry.py) |
+| [Maximum-weight triangles with a blocker budget](https://rezadalman.github.io/notes/empty-triangles.html) | Unreviewed draft | [Source](site/notes/empty-triangles.md) · [Python](verification/empty-triangles.py) |
+<!-- proofs:end -->
+
+The [bibliography](site/bibliography.yml) maps citation keys to papers.
+To cite a particular version, open its source and press **y** on GitHub
+to get a permanent link to that commit.
 
 The site publishes static pages from this repository. GitHub Pages also serves
 source files. Keep only public material here.
@@ -25,15 +48,14 @@ The research editions in `site/notes/` and their bibliography are
 published snapshots. Edit those editions in the research workspace and
 export by note ID. Keep the public checkout independently buildable: the
 generator reads only this repository. Layouts, experiments, technique
-descriptions and rendering belong here. `verification/approximation.py` and
-`verification/empty-triangles.py` are exported standalone checks.
+descriptions and rendering belong here. The build regenerates the table
+above. For each note it links `verification/<id>.py` when present.
+The 3SUM note has a separate public check in `verification/gadget.py`.
 
 ## Verification
 
 ```sh
-python3 -I verification/gadget.py
-python3 -I verification/approximation.py
-python3 -I verification/empty-triangles.py
+for check in verification/*.py; do python3 -I "$check" || exit 1; done
 lean -DwarningAsError=true verification/CubicGap.lean
 ```
 

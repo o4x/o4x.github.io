@@ -37,7 +37,7 @@
 
       </div>
     </nav>
-    <p class="eyebrow">Note 07 · Unreviewed draft · <time datetime="2026-12-18">2026-12-18</time> · <a href="https://github.com/rezadalman/rezadalman.github.io/commits/main/notes/empty-triangles.html">Revision history</a></p>
+    <p class="eyebrow">Note 07 · Unreviewed draft · <time datetime="2026-12-18">2026-12-18</time> · <a href="https://github.com/rezadalman/rezadalman.github.io/blob/main/site/notes/empty-triangles.md">Proof source</a> · <a href="https://github.com/rezadalman/rezadalman.github.io/commits/main/site/notes/empty-triangles.md">Revision history</a></p>
 <h1>Maximum-weight triangles with a blocker budget</h1>
 <p class="byline"><a href="../about.html" rel="author">Reza Dalman</a> · <a href="../about.html#contact">Contact</a></p>
 <p id="statement">An input in convex position has <span data-tex="\binom n3">\binom n3</span> empty triangles. To find the heaviest one, we can avoid listing them. The same search works if we let a few points inside.</p>
@@ -78,7 +78,7 @@
 <p>For an optimal pair, its later endpoint is either reported by the earlier one or was already reported by a vertex of at least that weight. Each target is reported at most once. The decremental visibility structure therefore takes near-linear time per anchor. The static proof above explains how to replace emptiness by a budget. No priority claim is made.</p>
 <h2>Checks and limitations</h2>
 <p>The <a href="../checks.html#check-empty-triangles">finite check</a> compared the feasible triples and best vertex sums with direct orientation tests in 960 cases, including collinearities, negative weights and overlapping vertex and blocker sets. It enumerates pairs to check the split decisions; it does not implement the accelerated range trees. AI assisted with the argument, tests and exposition. Independent review is pending.</p>
-<p><a href="../checks.html#check-empty-triangles">Verification record</a></p><section class="entry"><h2>Related reading</h2><p><a href="../research.html#proof-empty-triangles">Trace the proof dependencies</a></p><p class="label"><a href="../notes.html#topics-computational-geometry">computational geometry</a> · <a href="../notes.html#topics-algorithms">algorithms</a> · <a href="../notes.html#techniques-visibility">visibility</a> · <a href="../notes.html#techniques-range-searching">range searching</a></p></section>
+<p class="links"><a href="../checks.html#check-empty-triangles">Verification record</a> · <a href="https://github.com/rezadalman/rezadalman.github.io/blob/main/verification/empty-triangles.py">Python check</a></p><section class="entry"><h2>Related reading</h2><p><a href="../research.html#proof-empty-triangles">Trace the proof dependencies</a></p><p class="label"><a href="../notes.html#topics-computational-geometry">computational geometry</a> · <a href="../notes.html#topics-algorithms">algorithms</a> · <a href="../notes.html#techniques-visibility">visibility</a> · <a href="../notes.html#techniques-range-searching">range searching</a></p></section>
   </main>
 </body>
 </html>

@@ -16,9 +16,12 @@ jobs:
           node-version: '22'
       - run: python3 -m pip install -r requirements.txt
       - run: python3 build.py --check
-      - run: python3 -I verification/gadget.py
-      - run: python3 -I verification/approximation.py
-      - run: python3 -I verification/empty-triangles.py
+      - name: Run finite checks
+        run: |
+          for check in verification/*.py; do
+            echo "$check"
+            python3 -I "$check"
+          done
       - name: Check Lean lemmas
         run: |
           sudo apt-get update
