@@ -1,3 +1,5 @@
+visibility: Fix a triangle corner and map rays to horizontal positions. Emptiness becomes a test of whether a chord clears the intervening points.
+range-searching: Partition candidates by one comparison and use an upper envelope to find the heaviest partner satisfying a second comparison.
 collinearity: Factor the difference between a curve and a chord. On the cubic, the third factor records the sum of the three labels.
 reductions: Translate an instance of one problem into another, then recover the original answer. Count the cost of the translation separately.
 gap-constructions: Force the optimum into two separated ranges. An approximation preserves the decision only if the possible outputs stay disjoint.

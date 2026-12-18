@@ -21,18 +21,19 @@ generated files together. The build does not fetch external references.
 
 ## Publication boundary
 
-The six research editions in `site/notes/` and their bibliography are
+The research editions in `site/notes/` and their bibliography are
 published snapshots. Edit those editions in the research workspace and
 export by note ID. Keep the public checkout independently buildable: the
 generator reads only this repository. Layouts, experiments, technique
-descriptions and rendering belong here. `verification/approximation.py` is
-an exported standalone check. The other public checks are maintained here.
+descriptions and rendering belong here. `verification/approximation.py` and
+`verification/empty-triangles.py` are exported standalone checks.
 
 ## Verification
 
 ```sh
 python3 -I verification/gadget.py
 python3 -I verification/approximation.py
+python3 -I verification/empty-triangles.py
 lean -DwarningAsError=true verification/CubicGap.lean
 ```
 

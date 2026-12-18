@@ -23,6 +23,12 @@
     "sample": "5,777,239 mask pairs",
     "scope": "Triangle masks and pair isolation before perturbation, not the circuit lemma."
   },
+  "empty-triangles": {
+    "edition": "168cf828b327a1db1a7a862e2204d0fd57d27b5f124ed9582aad12a4e415d66e",
+    "run": "16ed6b9fca719d163fecea47c52faa306179efe2b419a375bad5a5c95283c1e3",
+    "sample": "960 budgeted instances",
+    "scope": "Feasible triples and signed optima under two boundary conventions, not range-tree performance."
+  },
   "geometry": {
     "edition": "a14f024a2af3c6e0a1d469b695d5de6ae7a0d3b67895dfc2bc5a2de66e25c166",
     "run": "d8cd8383b8044c3796cd56b0387919e263e4630d8a0c61daa60c4a0cc9ca78d9",

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maximum-weight triangles with a blocker budget</title>
+  <meta name="author" content="Reza Dalman">
+  <link rel="canonical" href="https://rezadalman.github.io/notes/empty-triangles.html">
+  <link rel="icon" href="../favicon.svg?v=0d129f301c4f" type="image/svg+xml">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+  <script src="../theme.js?v=c20a4ab04548"></script>
+  <link rel="stylesheet" href="../theme.css?v=c712196789cb">
+  <link rel="stylesheet" href="../katex/katex.min.css?v=19095127357e">
+  <script defer src="../katex/katex.min.js?v=e8d885505949"></script>
+  <script defer src="../notes.js?v=85072c183c0e"></script>
+  <link rel="stylesheet" href="../notes.css?v=ca7aa2c9025b">
+</head>
+<body>
+  <main>
+    <nav aria-label="Main">
+      <a class="mobile-home" href="../index.html">notebook</a>
+      <button class="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+          <path d="M5 5l14 14M19 5L5 19"/>
+        </svg>
+      </button>
+      <div id="nav-links">
+        <div><a href="../index.html" data-sym="⌂">home</a><a href="../research.html" data-sym="∑">research</a><a href="../notes.html" data-sym="§" aria-current="location">notes</a><a href="../lab.html" data-sym="∇">lab</a><a href="../checks.html" data-sym="✓">checks</a><a href="../about.html" data-sym="i">about</a></div>
+        <a class="github-link" href="https://github.com/rezadalman/rezadalman.github.io" aria-label="Source on GitHub" title="Source on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+        </svg>
+      </a>
+
+      </div>
+    </nav>
+    <p class="eyebrow">Note 07 · Unreviewed draft · <time datetime="2026-12-18">2026-12-18</time> · <a href="https://github.com/rezadalman/rezadalman.github.io/commits/main/notes/empty-triangles.html">Revision history</a></p>
+<h1>Maximum-weight triangles with a blocker budget</h1>
+<p class="byline"><a href="../about.html" rel="author">Reza Dalman</a> · <a href="../about.html#contact">Contact</a></p>
+<p id="statement">An input in convex position has <span data-tex="\binom n3">\binom n3</span> empty triangles. To find the heaviest one, we can avoid listing them. The same search works if we let a few points inside.</p>
+<p><strong>Draft theorem.</strong> Let <span data-tex="V">V</span> be candidate vertices with arbitrary real weights, and let <span data-tex="B">B</span> be a set of blockers. The sets may overlap. Write <span data-tex="n=|V\cup B|">n=|V\cup B|</span>. Given an integer <span data-tex="k\ge 0">k\ge 0</span>, find a nondegenerate triangle with vertices in <span data-tex="V">V</span> maximizing their weight sum, subject to at most <span data-tex="k">k</span> blockers in its interior. Alternatively, count blockers on the boundary too, except the three corners. Either version takes</p>
+<p class="display"><span data-tex="\widetilde O\bigl(n^2(k+1)\bigr)">\widetilde O\bigl(n^2(k+1)\bigr)</span></p>
+<p>time with exact real arithmetic and comparisons. The algorithm returns the three vertices or reports infeasibility. Collinear sites are allowed. The tilde hides logarithmic factors.</p>
+<p><strong>Empty triangles.</strong> Set <span data-tex="B=V">B=V</span> and <span data-tex="k=0">k=0</span>. The bound is near-quadratic under either boundary convention. For example, a point halfway along an edge is harmless under the first convention and disqualifies the triangle under the second.</p>
+<p>Only the corners score. The argument also permits a score <span data-tex="c_s+f_s(a)+g_s(b)">c_s+f_s(a)+g_s(b)</span> for the ordered corners defined below, with constant-time access to the terms. It does not sum arbitrary weights inside the triangle.</p>
+<h2 id="coordinates">Turn a triangle into a chord</h2>
+<p>Make horizontal coordinates distinct by a shear. For example, replace <span data-tex="x">x</span> by <span data-tex="Fx+y">Fx+y</span> with <span data-tex="F">F</span> larger than the vertical span divided by the smallest positive gap between distinct horizontal coordinates. If all sites are collinear, no triangle exists.</p>
+<p>Fix the leftmost corner <span data-tex="s">s</span>. Ignore all sites at or left of <span data-tex="s">s</span> except <span data-tex="s">s</span> itself. For every remaining point put</p>
+<p class="display"><span data-tex="u=\frac{y-y_s}{x-x_s},\qquad v=\frac{1}{x-x_s}.">u=\frac{y-y_s}{x-x_s},\qquad v=\frac{1}{x-x_s}.</span></p>
+<p>The coordinate <span data-tex="u">u</span> orders rays from <span data-tex="s">s</span> and <span data-tex="v">v</span> increases toward <span data-tex="s">s</span> on each ray. Order the other corners by <span data-tex="u_a&lt;u_b">u_a&lt;u_b</span>, excluding equal rays. The segment <span data-tex="ab">ab</span> maps to the chord between the transformed endpoints: a line <span data-tex="1=A(y-y_s)+C(x-x_s)">1=A(y-y_s)+C(x-x_s)</span> becomes <span data-tex="v=Au+C">v=Au+C</span>. Thus a point is strictly inside exactly when its <span data-tex="u">u</span> lies strictly between the endpoints and its <span data-tex="v">v</span> is strictly above the chord.</p>
+<h2 id="split">Split the budget, not the triangles</h2>
+<p>Build a balanced binary tree on distinct ray directions, keeping all sites on a ray together. Each pair <span data-tex="a,b">a,b</span> belongs to the unique split separating its rays into left and right children. No blocker outside this node can matter.</p>
+<p>At this split try all <span data-tex="k+1">k+1</span> allocations: allow at most <span data-tex="i">i</span> blockers in the left child and <span data-tex="k-i">k-i</span> in the right. A pair with counts <span data-tex="p,q">p,q</span> is feasible exactly when some <span data-tex="i">i</span> satisfies <span data-tex="p\le i\le k-q">p\le i\le k-q</span>.</p>
+<p>Write <span data-tex="z">z</span> for the chord slope. For a left endpoint <span data-tex="a">a</span>, consider left blockers strictly to its right in <span data-tex="u">u</span>. A blocker contributes exactly when its slope from <span data-tex="a">a</span> exceeds <span data-tex="z">z</span>. For a right endpoint <span data-tex="b">b</span>, consider right blockers strictly to its left. It contributes exactly when its slope from <span data-tex="b">b</span> is less than <span data-tex="z">z</span>. Consequently the entire test is</p>
+<p class="display"><span data-tex="\ell_a\le z\le r_b,">\ell_a\le z\le r_b,</span></p>
+<p>where <span data-tex="\ell_a">\ell_a</span> is the <span data-tex="(i+1)">(i+1)</span>st largest left slope and <span data-tex="r_b">r_b</span> the <span data-tex="(k-i+1)">(k-i+1)</span>st smallest right slope. Count ties with multiplicity. For a missing threshold use a sentinel below or above all slopes. The vertical span in transformed coordinates divided by the minimum positive <span data-tex="u">u</span> gap, plus one, bounds their absolute values.</p>
+<p><strong>Counting boundary blockers.</strong> On each endpoint ray subtract from that endpoint's allowance the number of blockers strictly nearer to <span data-tex="s">s</span> than the endpoint. Discard an endpoint if the allowance becomes negative. The remaining blockers at intermediate directions now count on equality, so use the adjusted ranks and the strict test <span data-tex="\ell_a&lt;z&lt;r_b">\ell_a&lt;z&lt;r_b</span>. The corners themselves never count.</p>
+<h2 id="search">Find the heaviest compatible pair</h2>
+<p>Sort the thresholds together. For the weak test put left thresholds first on ties; for the strict test put right thresholds first. Recursively halve this list. At each split compare only left endpoints from the lower half with right endpoints from the upper half. This assigns every compatible threshold pair to exactly one split.</p>
+<p>Choose <span data-tex="t">t</span> halfway between the two middle threshold values, allowing equality. Every compared pair satisfies <span data-tex="\ell_a\le t\le r_b">\ell_a\le t\le r_b</span>. For the strict test we need <span data-tex="\ell_a&lt;t&lt;r_b">\ell_a&lt;t&lt;r_b</span>; group equal thresholds into one leaf in that version and split only between distinct values.</p>
+<p>Define <span data-tex="F_p(x)=v_p-xu_p">F_p(x)=v_p-xu_p</span>. The difference <span data-tex="F_a-F_b">F_a-F_b</span> increases strictly and vanishes at <span data-tex="z">z</span>. This gives two cases:</p>
+<ol>
+<li>If <span data-tex="F_a(t)\ge F_b(t)">F_a(t)\ge F_b(t)</span>, then <span data-tex="z\le t">z\le t</span>. The right threshold already holds. For each <span data-tex="a">a</span>, find the heaviest <span data-tex="b">b</span> with <span data-tex="F_b(t)\le F_a(t)">F_b(t)\le F_a(t)</span> and <span data-tex="F_b(\ell_a)\ge F_a(\ell_a)">F_b(\ell_a)\ge F_a(\ell_a)</span>.</li>
+<li>Otherwise <span data-tex="z&gt;t">z&gt;t</span>. The left threshold already holds. For each <span data-tex="b">b</span>, find the heaviest <span data-tex="a">a</span> with <span data-tex="F_a(t)&lt;F_b(t)">F_a(t)&lt;F_b(t)</span> and <span data-tex="F_a(r_b)\ge F_b(r_b)">F_a(r_b)\ge F_b(r_b)</span>.</li>
+</ol>
+<p>For the strict version change only the final inequality in each case to <span data-tex="&gt;">&gt;</span>. In both cases the first comparison selects a prefix in sorted order. The second asks whether a line reaches a specified height.</p>
+<p>Store the lines in a balanced tree ordered by their values at <span data-tex="t">t</span>. At each node store another tree ordered by decreasing endpoint weight, with the upper envelope of the lines below each secondary node. Decompose a query prefix into logarithmically many nodes. In each secondary tree, the envelope at the query coordinate tells whether any line qualifies. Descend toward the heavier half whenever it qualifies. Comparing the returned endpoints gives the best partner, even if every weight is negative.</p>
+<h2 id="cost">Running time</h2>
+<p>For an angular node with <span data-tex="m">m</span> sites, obtain the first <span data-tex="k+1">k+1</span> relevant slopes per endpoint in <span data-tex="\widetilde O(m(k+1))">\widetilde O(m(k+1))</span> time. Store blocker hulls in a balanced tree on blockers sorted by <span data-tex="u">u</span>. Each endpoint's eligible blockers form a contiguous range entirely to one side. Cover it with logarithmically many tree nodes. A tangent from the endpoint gives the extreme slope in each node by binary search on its convex hull. Keep a witnessing blocker, including for a one-point or collinear hull.</p>
+<p>Use a heap to extract the next extreme. Replace its node by the sibling subtrees along the path to the winning leaf. This removes exactly one blocker and takes polylogarithmic time, even when slopes tie. Counts on the endpoint rays come from sorting by <span data-tex="v">v</span> within each ray.</p>
+<p>For one budget allocation, the threshold recursion, secondary trees and envelopes take <span data-tex="\widetilde O(m)">\widetilde O(m)</span> time: at each tree level each line occurs once per parent structure, and a set of lines has an upper envelope constructible in sorting time. Queries also cost polylogarithmic time. Sum over the angular tree, then over at most <span data-tex="n">n</span> choices of <span data-tex="s">s</span>. Keeping the best triple gives the claimed bound.</p>
+<h2>Relation to earlier work</h2>
+<p><a href="https://ics.uci.edu/~eppstein/pubs/EppOveRot-DCG-92.pdf">Eppstein et al., Theorem 5.2</a> include vertex sums for empty polygons, giving cubic time for triangles. <a href="https://doi.org/10.1007/BF01840404">Dobkin, Edelsbrunner and Overmars, §2</a> relate empty triangles to visibility in a star-shaped polygon.</p>
+<p>For <span data-tex="B=V">B=V</span>, <span data-tex="k=0">k=0</span> and no three collinear sites, the near-quadratic result also follows from <a href="https://doi.org/10.4230/LIPIcs.ESA.2024.77">Katz, Saban and Sharir, §§2–3</a>. Join transformed sites in increasing <span data-tex="u">u</span> to form a terrain. A chord gives an empty triangle exactly when it lies on or above the terrain. Query vertices by decreasing weight, removing the query itself from the active targets and reporting and deleting all visible active targets. Keep the terrain fixed and query even previously deleted vertices.</p>
+<p>For an optimal pair, its later endpoint is either reported by the earlier one or was already reported by a vertex of at least that weight. Each target is reported at most once. The decremental visibility structure therefore takes near-linear time per anchor. The static proof above explains how to replace emptiness by a budget. No priority claim is made.</p>
+<h2>Checks and limitations</h2>
+<p>The <a href="../checks.html#check-empty-triangles">finite check</a> compared the feasible triples and best vertex sums with direct orientation tests in 960 cases, including collinearities, negative weights and overlapping vertex and blocker sets. It enumerates pairs to check the split decisions; it does not implement the accelerated range trees. AI assisted with the argument, tests and exposition. Independent review is pending.</p>
+<p><a href="../checks.html#check-empty-triangles">Verification record</a></p><section class="entry"><h2>Related reading</h2><p><a href="../research.html#proof-empty-triangles">Trace the proof dependencies</a></p><p class="label"><a href="../notes.html#topics-computational-geometry">computational geometry</a> · <a href="../notes.html#topics-algorithms">algorithms</a> · <a href="../notes.html#techniques-visibility">visibility</a> · <a href="../notes.html#techniques-range-searching">range searching</a></p></section>
+  </main>
+</body>
+</html>

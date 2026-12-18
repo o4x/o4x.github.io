@@ -30,3 +30,15 @@ inference:
 3sum-background:
   title: A. Gajentaan and M. H. Overmars, “On a class of O(n²) problems in computational
     geometry,” Computational Geometry 5(3), 165–185 (1995).
+k-gons:
+  title: Finding Minimum Area k-gons
+  authors: Eppstein, Overmars, Rote and Woeginger
+  url: https://ics.uci.edu/~eppstein/pubs/EppOveRot-DCG-92.pdf
+terrain:
+  title: Near-Linear Algorithms for Visibility Graphs over a 1.5-Dimensional Terrain
+  authors: Katz, Saban and Sharir
+  url: https://doi.org/10.4230/LIPIcs.ESA.2024.77
+empty-polygons:
+  title: Searching for Empty Convex Polygons
+  authors: Dobkin, Edelsbrunner and Overmars
+  url: https://doi.org/10.1007/BF01840404

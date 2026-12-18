@@ -1,5 +1,5 @@
 <h1>Verification</h1>
-    <p>Lean checks the 3SUM reduction in scaled integer coordinates. The six notes also have finite tests. These can catch mistakes, but passing them does not establish a theorem or replace independent review.</p>
+    <p>Lean checks the 3SUM reduction in scaled integer coordinates. The notes also have finite tests. These can catch mistakes, but passing them does not establish a theorem or replace independent review.</p>
     <p class="links"><a href="#lean">Lean proof</a><a href="#replay">Run an experiment</a><a href="#runs">Finite checks</a></p>
     <section id="lean">
       <h2 data-n="1">The 3SUM reduction</h2>
@@ -12,13 +12,16 @@
     </section>
     <section id="replay">
       <h2 data-n="2">Run an experiment</h2>
-      <p>Run the commands from the <a href="https://github.com/rezadalman/rezadalman.github.io">repository root</a> with Lean 4.37.1 and Python 3.11 or later. Both Python programs use only the standard library.</p>
+      <p>Run the commands from the <a href="https://github.com/rezadalman/rezadalman.github.io">repository root</a> with Lean 4.37.1 and Python 3.11 or later. The Python programs use only the standard library.</p>
       <h3>Exhaustive search on a small grid</h3>
       <p>For each set of at least three labels from −4 through 4, compare the best reward hull against direct triple enumeration. This separate <a href="verification/gadget.py">public check</a> covers 466 sets: 282 yes and 184 no.</p>
       <pre>python3 -I verification/gadget.py</pre>
       <h3>Integer score threshold</h3>
       <p>The <a href="verification/approximation.py">threshold check</a> tests seven possible score pairs. Compare <a href="lab.html?ratio=200#ratio-example">exactly ⅔</a> with <a href="lab.html?ratio=201#ratio-example">201/300</a>.</p>
       <pre>python3 -I verification/approximation.py</pre>
+      <h3>Weighted triangles</h3>
+      <p>The <a href="verification/empty-triangles.py">triangle check</a> compares split budgets with direct containment tests, counting or ignoring boundary blockers.</p>
+      <pre>python3 -I verification/empty-triangles.py</pre>
       <h3>Two solvers, one input</h3>
       <p><a href="lab.html?points=80,80,3;440,80,3;260,260,3;260,80,-5&amp;step=0#sweep">Replay a boundary penalty.</a> The exhaustive search and slope sweep both give 6. Move the penalty off the top edge toward the outside and the optimum rises to 9.</p>
     </section>
