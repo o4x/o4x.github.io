@@ -15,5 +15,7 @@
       <p>Results here describe graduate research. Working drafts are provisional arguments awaiting independent review. Neither label establishes novelty or publication.</p>
       <h3>Checks and revisions</h3>
       <p>Individual notes describe the role of AI assistance and what was checked. Testing a construction on small inputs can reveal a counterexample, but it cannot certify a proof for all inputs. Each note links to its revision history.</p>
-      <p class="links"><a href="https://github.com/rezadalman/rezadalman.github.io">Source on GitHub</a></p>
+      <h3 id="cite">Cite a note</h3>
+      <p>Include the author, note title, revision date, status and <a href="checks.html#runs">claim ID</a> (for example, <code>empty-triangles#split</code>). Open “Proof source” on the note, press <kbd>y</kbd> on GitHub, then copy the permanent URL from the address bar. For an older edition, use “Revision history” to select its commit first.</p>
+      <p class="links"><a href="https://github.com/rezadalman/rezadalman.github.io/blob/main/CITATION.cff">Archive citation</a></p>
     </section>

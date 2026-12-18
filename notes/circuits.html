@@ -39,7 +39,7 @@
     </nav>
     <p class="eyebrow">Note 03 · Unreviewed draft · <time datetime="2026-12-17">2026-12-17</time> · <a href="https://github.com/rezadalman/rezadalman.github.io/blob/main/site/notes/circuits.md">Proof source</a> · <a href="https://github.com/rezadalman/rezadalman.github.io/commits/main/site/notes/circuits.md">Revision history</a></p>
 <h1>A max-plus circuit lower bound for signed convex enclosure</h1>
-<p class="byline"><a href="../about.html" rel="author">Reza Dalman</a> · <a href="../about.html#contact">Contact</a></p>
+<p class="byline"><a href="../about.html" rel="author">Reza Dalman</a> · <a href="../about.html#cite">Cite this note</a> · <a href="../about.html#contact">Contact</a></p>
 <p id="statement">Fix <em>N</em> planar sites. Give each a real weight, possibly negative. What is the greatest total weight inside or on a convex polygon with any number of sides? A polygon missing all sites scores zero.</p>
 <p><strong>Claim.</strong> In the worst case, computing this one value for every weight vector takes <span data-tex="\Theta(N^3)">\Theta(N^3)</span> binary maximum gates. The circuit is a finite directed acyclic graph. It may reuse outputs, add for free and start from any real affine functions of the weights chosen for this geometry. The hard sites can be in general position.</p>
 <p>Why should one answer cost so much? A polygon selects a binary vector, its <em>mask</em>. The construction below singles out a cubic family of masks in which every pair is joined by a polytope edge. That forces the circuit to connect the whole family, at a cost of at most one connection per maximum gate.</p>

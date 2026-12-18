@@ -1,6 +1,9 @@
 *
 !/.gitignore
 !/README.md
+!/PROOFS.md
+!/CITATION.cff
+!/site/evidence.yml
 !/build.py
 !/publishing.py
 !/validate.py

@@ -6,7 +6,7 @@ import json
 import re
 from string import Template
 from publishing import (REPO, STATUS, dependencies, load_notes, note_page, notes_index,
-                        references, related_reading, research_index)
+                        claim_index, checker_path, references, related_reading, research_index)
 from validate import validate
 
 root = Path(__file__).resolve().parent
@@ -82,12 +82,12 @@ def proof_map():
 featured = [f'<p><a href="notes/{slug}.html">{escape(n["featured"])}</a> {escape(n["highlight"])}</p>'
             for slug, n in notes.items() if n.get("featured")]
 records = json.loads((site / "checks.json").read_text())
+claims, proof_index = claim_index(notes, base)
 rows = []
 archive = ["| Proof | Status | Files |", "|---|---|---|"]
 for slug, note in notes.items():
     files = {"Source": f"site/notes/{slug}.md"}
-    script = "gadget" if slug == "3sum" else slug
-    checker = f"verification/{script}.py"
+    checker = checker_path(slug)
     if (root / checker).is_file():
         files["Python"] = checker
     if slug == "3sum":
@@ -109,7 +109,7 @@ for slug, note in notes.items():
     if "Python" in files:
         result += f'<p><a href="{checker}">Python source</a></p><pre>python3 -I {checker}</pre>'
     rows.append(f'<article id="check-{slug}"><h3><a href="notes/{slug}.html">{escape(note["title"])}</a></h3>'
-                f'{result}</article>')
+                f'{claims[slug]}{result}</article>')
 bodies["checks"] = bodies["checks"].replace("$runs", "\n".join(rows))
 bodies["index"] = bodies["index"].replace("$featured", "\n".join(featured))
 bodies["notes"] = bodies["notes"].replace("$notes", notes_index(notes))
@@ -173,6 +173,7 @@ for page, body in bodies.items():
     output[f"{page}.html"] = html
 
 validate(output, root, base)
+output["PROOFS.md"] = proof_index
 readme = (root / "README.md").read_text()
 start, end = "<!-- proofs:start -->", "<!-- proofs:end -->"
 if readme.count(start) != 1 or readme.count(end) != 1 or readme.index(start) >= readme.index(end):

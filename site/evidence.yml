@@ -1,0 +1,41 @@
+3sum#gap:
+  lean: [factor, separation, unique_exception]
+3sum#upper:
+  lean: [count_upper, count_free, reduction]
+3sum#witness:
+  lean: [attain_two, attain_three, walls_strip]
+3sum#statement:
+  lean: [signed_enclosure, polygon_optimum]
+  python: Compare reward hulls with zero-sum triples on 466 label sets.
+approximation#strict:
+  python: Enumerate seven score pairs, including equality at two thirds.
+approximation#proof:
+  python: Check the score decision assuming an optimum of two or three.
+circuits#triangles:
+  python: Test guards and probe masks before perturbation.
+circuits#pairs:
+  python: Test rectangle separation and pair isolation for sizes 2 through 13.
+algorithm#chains:
+  python: Compare chain optima with exhaustive hull scores.
+algorithm#split:
+  python: Compare blocked joins with direct joins.
+algorithm#count:
+  python: Test the block counts and tiling on finite inputs.
+algorithm#statement:
+  assumption: Running time assumed for square max-plus products.
+weights#masks:
+  python: Test disjoint joins and binary output masks.
+weights#batch:
+  python: Compare direct sign batches with hull enumeration.
+weights#sample:
+  python: Check inference identities, not the sampling procedure.
+geometry#family:
+  python: Test forced guards in projected configurations.
+geometry#local:
+  python: Compare two sample predicates on four labels.
+empty-triangles#coordinates:
+  python: Compare transformed feasibility with orientation tests.
+empty-triangles#split:
+  python: Compare feasible triples under both boundary rules.
+empty-triangles#search:
+  python: Test the two comparison cases by enumeration, without range trees.

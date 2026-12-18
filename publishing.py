@@ -129,6 +129,59 @@ def render_body(note):
     return str(soup)
 
 
+def claim_index(notes, base):
+    evidence = yaml.load((SITE / "evidence.yml").read_text(), Loader=UniqueLoader)
+    index = ["# Claims and evidence", "",
+             "Each ID links to the written argument. Python checks cover only the examples described. "
+             "Lean links refer to the [scaled integer model](README.md#verification). "
+             "Written argument only means no executable evidence is mapped here."]
+    sections = {}
+    for slug, note in notes.items():
+        index.extend(["", f"## {note['title']}", ""])
+        items = []
+        for level in note.get("proof", {}).get("steps", []):
+            for step in level:
+                target = step["target"]
+                if "#" in target:
+                    continue
+                key = f"{slug}#{target}"
+                url = f"notes/{slug}.html#{target}"
+                entry = evidence.pop(key, {})
+                if entry.keys() - {"python", "lean", "assumption"}:
+                    raise ValueError(f"Unknown evidence type: {key}")
+                links = []
+                for theorem in entry.get("lean", []):
+                    path = "verification/CubicGap.lean"
+                    lines = (SITE.parent / path).read_text().splitlines()
+                    line = next((i for i, text in enumerate(lines, 1)
+                                 if text.startswith(f"theorem {theorem} ")), None)
+                    if not line:
+                        raise ValueError(f"{key}: missing Lean theorem {theorem}")
+                    links.append((f"Lean: {theorem}", f"{path}#L{line}"))
+                if "python" in entry:
+                    path = checker_path(slug)
+                    if not (SITE.parent / path).is_file():
+                        raise ValueError(f"{key}: missing {path}")
+                    links.append(("Python", path))
+                scope = entry.get("python", "")
+                md_links = ", ".join(f"[{name}]({path})" for name, path in links)
+                html_links = ", ".join(f'<a href="{REPO}/blob/main/{path}">{escape(name)}</a>'
+                                       for name, path in links)
+                label = step["label"]
+                fallback = entry.get("assumption", "Written argument only.")
+                index.append(f"- [`{key}`]({base}{url}) {label} — {md_links or fallback} {scope}".rstrip())
+                items.append(f'<li><a href="{url}"><code>{key}</code></a> {escape(label)} — '
+                             f'{html_links or escape(fallback)} {escape(scope)}</li>')
+        sections[slug] = "<ul>" + "".join(items) + "</ul>" if items else ""
+    if evidence:
+        raise ValueError(f"Unknown proof steps: {sorted(evidence)}")
+    return sections, "\n".join(index) + "\n"
+
+
+def checker_path(slug):
+    return f"verification/{'gadget' if slug == '3sum' else slug}.py"
+
+
 def note_page(note, author):
     slug = note["id"]
     source = f"site/notes/{slug}.md"
@@ -138,6 +191,7 @@ def note_page(note, author):
             f'<a href="{REPO}/commits/main/{source}">Revision history</a></p>\n'
             f'<h1>{escape(note["title"])}</h1>\n'
             f'<p class="byline"><a href="../about.html" rel="author">{escape(author)}</a> · '
+            f'<a href="../about.html#cite">Cite this note</a> · '
             f'<a href="../about.html#contact">Contact</a></p>\n{render_body(note)}')
 
 

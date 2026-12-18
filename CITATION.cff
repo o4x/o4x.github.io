@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "For an individual result, cite the note title, revision date, claim ID and permanent source link as described in the README."
+title: "Research notebook and proof archive"
+authors:
+  - family-names: Dalman
+    given-names: Reza
+repository-code: "https://github.com/rezadalman/rezadalman.github.io"
+url: "https://rezadalman.github.io/"

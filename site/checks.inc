@@ -26,7 +26,8 @@
       <p><a href="lab.html?points=80,80,3;440,80,3;260,260,3;260,80,-5&amp;step=0#sweep">Replay a boundary penalty.</a> The exhaustive search and slope sweep both give 6. Move the penalty off the top edge toward the outside and the optimum rises to 9.</p>
     </section>
     <section id="runs">
-      <h2 data-n="3">Finite checks by note</h2>
+      <h2 data-n="3">Claims and evidence</h2>
+      <p>Each ID links to a proof step. Python checks cover the examples described. Lean links open the named theorem in the scaled integer model. “Written argument only” means no executable check is linked for that step.</p>
       <p>Each <a href="site/checks.json">record</a> identifies the note edition and the run by SHA-256. Run the linked scripts from the repository root. The public 3SUM script tests a separate set of 466 examples.</p>
       $runs
     </section>

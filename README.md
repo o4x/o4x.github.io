@@ -2,6 +2,7 @@
 
 [Read the notebook](https://rezadalman.github.io/) · [Proof dependencies](https://rezadalman.github.io/research.html#models) · [Verification scope](https://rezadalman.github.io/checks.html) · [CI runs](https://github.com/rezadalman/rezadalman.github.io/actions/workflows/verify.yml)
 
+See [Claims and evidence](PROOFS.md) for individual proof steps and checks.
 Open a title for the typeset argument or **Source** for the editable Markdown.
 Python checks test finite examples. A Lean link identifies a machine-checked
 statement; see [Verification](#verification) for its scope. Research status
@@ -20,8 +21,9 @@ does not imply peer review.
 <!-- proofs:end -->
 
 The [bibliography](site/bibliography.yml) maps citation keys to papers.
-To cite a particular version, open its source and press **y** on GitHub
-to get a permanent link to that commit.
+To cite a result, give Reza Dalman, the note title, revision date, status,
+and [claim ID](PROOFS.md). Open **Source** and press **y** on GitHub
+to get a permanent link to that commit. For the archive use [CITATION.cff](CITATION.cff).
 
 The site publishes static pages from this repository. GitHub Pages also serves
 source files. Keep only public material here.
@@ -51,6 +53,8 @@ generator reads only this repository. Layouts, experiments, technique
 descriptions and rendering belong here. The build regenerates the table
 above. For each note it links `verification/<id>.py` when present.
 The 3SUM note has a separate public check in `verification/gadget.py`.
+Keep published `note#step` IDs stable. Map Python checks and Lean theorem
+names in `site/evidence.yml`; the build generates `PROOFS.md` and the dashboard.
 
 ## Verification
 
