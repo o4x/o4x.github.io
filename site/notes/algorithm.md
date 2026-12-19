@@ -5,7 +5,7 @@ title: Signed convex enclosure via max-plus matrix multiplication
 project: signed-convex-enclosure
 type: research-note
 status: unreviewed
-revised: '2026-12-17'
+revised: '2026-12-19'
 topics:
 - computational-geometry
 - algorithms
@@ -15,10 +15,10 @@ techniques:
 - dynamic-programming
 kind: Claim
 formula: n^{p+o(1)}\ \text{time}
-summary: If max-plus matrix multiplication takes this time for 2 < *p* < 3, the same exponent suffices to find
-  an optimal polygon. The algorithm groups compatible chains by slope. It can use operations outside the circuit
-  model above.
-statement: Time $n^{p+o(1)}$ if matrix products take that time for 2 < p < 3.
+summary: A square max-plus product exponent transfers to signed convex enclosure and largest convex subset,
+  including hull recovery. The cited products give exponents 2.99450 for bounded integer weights
+  and 2.998 in expectation for real weights.
+statement: Time $n^{p+o(1)}$ for signed enclosure and largest convex subset if square max-plus products take that time.
 proof:
   edges:
   - chains:split
@@ -60,6 +60,8 @@ $$
 The difficulty is that only some joins are legal. We will group them into blocks in which every join works, then pay for each block by counting its input and output pairs.
 
 > **Conditional bound.** Fix $2<p<3$. Suppose square max-plus products of side *h* take $h^{p+o(1)}$ time. Then signed convex enclosure, including recovery of an optimal hull, takes $n^{p+o(1)}$ time. The same holds for finding a largest subset in strictly convex position. {#statement}
+
+Using [Majdoddin, Corollary D](cite:integer-product) gives deterministic time $n^{2.99450+o(1)}$ for polynomially bounded integer weights, including the unit scores used for largest convex subset. For real weights, [Alman and Vassilevska Williams, Theorem 35](cite:triangles) gives Las Vegas expected time $n^{2.998+o(1)}$ with the geometric predicates below. In each case, negate both inputs and the output to exchange min-plus and max-plus.
 
 **Model.** For polynomially bounded integer weights, assume the product bound for entries of magnitude at most $h^c$ for every fixed positive *c*, with logarithmic words. For finite real weights, assume the bound on finite reals and exact unit-cost score addition, subtraction and comparison. Both models require unit-cost exact coordinate order, orientation and slope comparisons. Polynomially bounded integer coordinates need only a constant number of logarithmic words per predicate. Deterministic time transfers directly; a Las Vegas product gives an always-correct algorithm with the stated expected time. Only product values are needed.
 
@@ -152,7 +154,7 @@ For a block $X\times Y\times Z$ we need the entries of $D_I[X,Y]\star D_J[Y,Z]$,
 
 **Short side at most $n^\epsilon$.** Enumerate the triples. Since $xyz/h=\max(xy,yz,xz)$, the time is at most $O((xy+yz+xz)n^{p-2})$ before dictionary overhead.
 
-**Longer short side.** Split each axis into groups of at most *h* elements. Pad each triple of groups to a square product of side *h* and maximize over middle groups. Each axis of length *d* needs at most *2d/h* groups, so there are at most $8xyz/h^3$ products. Including initialization and output scans, the cost is bounded by
+**Longer short side.** Split each axis into groups of at most *h* elements. Pad each triple of groups to a square product of side *h* and maximize over middle groups. The shortest axis uses one group, and each of the other two uses at most twice its length divided by *h*. There are at most $4xyz/h^3$ products. Initialization and output scans take $O(h^2)$ per product, apart from logarithmic lookup overhead. The total cost is bounded by
 
 $$
 \begin{aligned}O(xyz/h^3)\,h^{p+o(1)}&=O(xyz/h)\,h^{p-2+o(1)}\\&\le (xy+yz+xz)\,n^{p-2+o(1)}.\end{aligned}
@@ -168,6 +170,8 @@ $$
 
 The reduction transfers an assumed exponent; it gives no lower bound for a single enclosure optimum. In particular, faster product routines may use operations beyond the [max-plus circuit model](circuits.html). Exact predicates are essential to the argument about slope ties.
 
+The two-chain decomposition comes from the cubic [planar enclosure algorithm](cite:enclosure). [Jabal Ameli and Zarrabi-Zadeh](cite:maximum-triangle) previously used min-plus to maximize the point count inside a triangle. Here the number of hull vertices is unrestricted. A targeted literature check on December 19, 2026 found no matching transfer for either objective; priority remains open.
+
 AI assisted in developing and checking the argument and drafting this note. Internal tests on 410 inputs checked 39,372 joins, 445,502 crossing triples and 796 hull objectives, including tests of uneven tilings. They used ordinary loops for products, so they check the decomposition rather than the running time of a fast product routine. Independent review is pending.
 
 ## References
@@ -175,5 +179,4 @@ AI assisted in developing and checking the argument and drafting this note. Inte
 - [Planar enclosure, Theorem 3.3 and Open Problem 1](cite:enclosure) — the two-chain approach and cubic baseline.
 - [@integer-product] — the deterministic product hypothesis with $p=2.99450$ for polynomially bounded integers.
 - [Real min-plus product, Theorem 35](cite:triangles) — the Las Vegas hypothesis with $p=2.998$ in expectation.
-
-Negating both input matrices and the output exchanges min-plus and max-plus. The geometric predicates are additional to the product assumptions.
+- [@maximum-triangle] — min-plus reduction for three vertices.

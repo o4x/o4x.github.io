@@ -6,8 +6,8 @@
     "scope": "Integer gadget optima and guard counts on finite inputs."
   },
   "algorithm": {
-    "edition": "8b3de7d2a3ef8cc7d9b6efaf9ee8b06f3e2403a225fcfd62a1f9388183ea33cc",
-    "run": "aac9b985b5d06384eaf4b25ca37898f1f53a7a180b92b2020b10888afdcbfc26",
+    "edition": "1c008fbde167c4c63bca85351933c723fe48f74791446ca3b849b6d372afcdab",
+    "run": "14865b60adc0f71d648a989dd3736343a204039809e778dc34795eae2010c617",
     "sample": "410 join inputs",
     "scope": "Finite chain joins and witness scores, not the product exponent."
   },

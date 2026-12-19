@@ -146,12 +146,14 @@ def join(p, slopes, left, right, cutoff, stats, lengths, mass):
         for edge, table in old.items():
             packed[edge] = sum(1 << (bits*(r*stride+mass+v)) for r, v in table.items())
     seen = set()
-    volume = 0
+    left_faces, right_faces, output_faces = Counter(), Counter(), Counter()
     for (i, j), mid in groups.items():
         src, dst = sorted(incoming[mid[0]][i]), sorted(outgoing[mid[0]][j])
         assert all(incoming[a][i] == set(src) and outgoing[a][j] == set(dst) for a in mid)
         x, y, z = len(src), len(mid), len(dst)
-        volume += x*y+y*z+x*z
+        left_faces.update(product(src, mid))
+        right_faces.update(product(mid, dst))
+        output_faces.update(product(src, dst))
         h = min(x, y, z)
         side = h if h > cutoff else 1
         stats['nontrivial'] += side > 1
@@ -185,13 +187,22 @@ def join(p, slopes, left, right, cutoff, stats, lengths, mass):
                         lengths[s, t][k] = max(lengths[s, t].get(k, missing), score)
     assert seen == expected
     bits = max(1, (len(p)-1).bit_length())
-    assert volume <= (bits**2+bits**4)*len(out)
+    assert left_faces.keys() <= left.keys()
+    assert right_faces.keys() <= right.keys()
+    assert output_faces.keys() <= out.keys()
+    assert max(left_faces.values(), default=0) <= bits**2
+    assert max(right_faces.values(), default=0) <= bits**2
+    assert max(output_faces.values(), default=0) <= bits**4
     direct = left | right
     for s, a, t in expected:
         direct[s, t] = max(direct[s, t], left[s, a]+right[a, t])
     assert out == direct
     stats['joins'] += 1
     stats['triples'] += len(seen)
+    stats['single-slope child joins'] += (
+        len({slopes[edge] for edge in left}) == 1
+        or len({slopes[edge] for edge in right}) == 1
+    )
     return out
 
 
@@ -284,7 +295,9 @@ if __name__ == '__main__':
             for cutoff in (0, 2):
                 audit(points, [rng.randrange(-10**30, 10**30) for _ in points],
                       stats, cutoff, False)
-    assert all(stats[k] for k in ('nontrivial', 'multi middle', 'uneven tiles'))
+    assert all(stats[k] for k in (
+        'nontrivial', 'multi middle', 'uneven tiles', 'single-slope child joins',
+    ))
     matrices = [[v[:2], v[2:]] for v in product((-1, 0, 1), repeat=4)]
     for A, B in product(matrices, repeat=2):
         reverse_product(A, B)

@@ -42,3 +42,7 @@ empty-polygons:
   title: Searching for Empty Convex Polygons
   authors: Dobkin, Edelsbrunner and Overmars
   url: https://doi.org/10.1007/BF01840404
+maximum-triangle:
+  title: On the maximum triangle problem
+  authors: Jabal Ameli and Zarrabi-Zadeh
+  url: https://doi.org/10.24200/sci.2024.64287.8852
